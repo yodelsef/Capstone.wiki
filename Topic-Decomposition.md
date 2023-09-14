@@ -16,7 +16,7 @@ Another goal of this project is to be able to provide reports on certain types o
 ### Attack Detection and Alerting
 Once a baseline is created, I am hoping to develop a system of rules and alerts that will reliably detect when suspicious traffic is present. I would most likely utilize heuristic-based detections, if possible.
 ### AI Predictions and Detections
-I think that it would be very cool to implement a ML algorithm that both predicts certain traffic and detects anomalous traffic.
+I think that it would be very cool to implement a ML algorithm that both predicts certain traffic and detects anomalous traffic. This will be a very important element of my project, and I plan on 100% including this. AI/ML will predict traffic for the day, based on previous data. This may function similar to a weather forcast, where the prediction is slightly different from the reality. 
 ### Traffic of Interest/Decrypting TLS Conversations
 I also would like to create a section in my program that holds all traffic that is found to be suspicious. This would be able to be downloaded for further analysis. I would also like to implement decryption of TLS conversations. This would require capturing the plethora of keys within a TLS exchange. 
 
