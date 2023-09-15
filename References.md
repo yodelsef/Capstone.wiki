@@ -14,12 +14,9 @@
 |  | This is actually a YouTube video that I have already watched. It is a comprehensive video on how TLS works. If I want to figure out how to capture these keys to decrpt conversations, I will need to study the content of this video. |
 | 7 | [Complex Network Analysis in Python. learning-oreilly-com.cobalt.champlain.edu, https://learning.oreilly.com/library/view/complex-network-analysis/9781680505399/. Accessed 15 Sept. 2023.](https://learning-oreilly-com.cobalt.champlain.edu/library/view/complex-network-analysis/9781680505399/) |
 |  | This book is about network analysis using Python, and will be very useful for my program. |
-| 8 | [Learning Python Application Development. learning-oreilly-com.cobalt.champlain.edu, https://learning.oreilly.com/library/view/learning-python-application/9781785889196/. Accessed 15 Sept. 2023.
-](https://learning-oreilly-com.cobalt.champlain.edu/library/view/learning-python-application/9781785889196/) |
+| 8 | [Learning Python Application Development. learning-oreilly-com.cobalt.champlain.edu, https://learning.oreilly.com/library/view/learning-python-application/9781785889196/. Accessed 15 Sept. 2023.](https://learning-oreilly-com.cobalt.champlain.edu/library/view/learning-python-application/9781785889196/) |
 |  | This book gives a good overview of application development, and will be crucial for the creation of my program. |
-| 9 | [Instant Traffic Analysis with Tshark How-To. learning-oreilly-com.cobalt.champlain.edu, https://learning.oreilly.com/library/view/instant-traffic-analysis/9781782165385/. Accessed 15 Sept. 2023.
-](https://learning-oreilly-com.cobalt.champlain.edu/library/view/instant-traffic-analysis/9781782165385/) |
+| 9 | [Instant Traffic Analysis with Tshark How-To. learning-oreilly-com.cobalt.champlain.edu, https://learning.oreilly.com/library/view/instant-traffic-analysis/9781782165385/. Accessed 15 Sept. 2023.](https://learning-oreilly-com.cobalt.champlain.edu/library/view/instant-traffic-analysis/9781782165385/) |
 |  | Because I will be utilizing tshark for my packet capture, it will be useful to be able to utilize tshark for the analysis portion as well. This book on packet analysis with tshark will therefore be very useful. |
-| 10 | [Practical Packet Analysis, 3rd Edition. learning-oreilly-com.cobalt.champlain.edu, https://learning.oreilly.com/library/view/practical-packet-analysis/9781492020356/. Accessed 15 Sept. 2023.
-](https://learning-oreilly-com.cobalt.champlain.edu/library/view/practical-packet-analysis/9781492020356/) |
+| 10 | [Practical Packet Analysis, 3rd Edition. learning-oreilly-com.cobalt.champlain.edu, https://learning.oreilly.com/library/view/practical-packet-analysis/9781492020356/. Accessed 15 Sept. 2023.](https://learning-oreilly-com.cobalt.champlain.edu/library/view/practical-packet-analysis/9781492020356/) |
 |  | I like No Starch Press' books. This one on packet analysis should be very useful without going too in depth. |
