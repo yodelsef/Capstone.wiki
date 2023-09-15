@@ -8,15 +8,18 @@
 |  | I can use this reading to decide which ML model I will use. |
 | 4 | [Moore, Alan. Python GUI Programming with Tkinter. Packt Publishing, 2021.](http://noandishandp.ir/wp-content/uploads/2022/02/Python-GUI-Programming-with-Tkinter-Design-and-build-functional-and-user-friendly-GUI-applications-2nd-Edition-by-Alan-D.-Moore-preview.pdf) |
 |  | This soure will be a reference for coding a GUI with Python's Tkinter module |
-| 5 |  |
-|  |  |
-| 6 |  |
-|  |  |
-| 7 |  |
-|  |  |
-| 8 |  |
-|  |  |
-| 9 |  |
-|  |  |
-| 10 |  |
-|  |  |
+| 5 | [Mittapalli, Jishnu S. "Focus: Detect a Phishing URL using Machine Learning in Python." Open Source for You, Mar 01, 2022.](https://www.proquest.com/compscijour/docview/2652006821/B59259C6286444B1PQ/3?accountid=40345) |
+|  | I can use this to read on detecting malicious links with ML |
+| 6 | [TLS Handshake Deep Dive and Decryption with Wireshark. Directed by David Bombal, 2022.](https://www.youtube.com/watch?v=25_ftpJ-2ME) |
+|  | This is actually a YouTube video that I have already watched. It is a comprehensive video on how TLS works. If I want to figure out how to capture these keys to decrpt conversations, I will need to study the content of this video. |
+| 7 | [Complex Network Analysis in Python. learning-oreilly-com.cobalt.champlain.edu, https://learning.oreilly.com/library/view/complex-network-analysis/9781680505399/. Accessed 15 Sept. 2023.](https://learning-oreilly-com.cobalt.champlain.edu/library/view/complex-network-analysis/9781680505399/) |
+|  | This book is about network analysis using Python, and will be very useful for my program. |
+| 8 | [Learning Python Application Development. learning-oreilly-com.cobalt.champlain.edu, https://learning.oreilly.com/library/view/learning-python-application/9781785889196/. Accessed 15 Sept. 2023.
+](https://learning-oreilly-com.cobalt.champlain.edu/library/view/learning-python-application/9781785889196/) |
+|  | This book gives a good overview of application development, and will be crucial for the creation of my program. |
+| 9 | [Instant Traffic Analysis with Tshark How-To. learning-oreilly-com.cobalt.champlain.edu, https://learning.oreilly.com/library/view/instant-traffic-analysis/9781782165385/. Accessed 15 Sept. 2023.
+](https://learning-oreilly-com.cobalt.champlain.edu/library/view/instant-traffic-analysis/9781782165385/) |
+|  | Because I will be utilizing tshark for my packet capture, it will be useful to be able to utilize tshark for the analysis portion as well. This book on packet analysis with tshark will therefore be very useful. |
+| 10 | [Practical Packet Analysis, 3rd Edition. learning-oreilly-com.cobalt.champlain.edu, https://learning.oreilly.com/library/view/practical-packet-analysis/9781492020356/. Accessed 15 Sept. 2023.
+](https://learning-oreilly-com.cobalt.champlain.edu/library/view/practical-packet-analysis/9781492020356/) |
+|  | I like No Starch Press' books. This one on packet analysis should be very useful without going too in depth. |
