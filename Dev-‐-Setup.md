@@ -98,3 +98,14 @@ To clean up the target directory, run:
 cargo clean
 ```
 > 💡 Cargo is a very powerful package manager for Rust, and will come into use in my project.
+
+## VSCode
+To get VSCode running properly for my project, I only need to do two things:
+1. Install the `rust-analyzer` extension
+2. Open my project folder
+
+To install the `rust-analyzer` extension, I simply go to the "Extensions" tab and search for it. Then I click "install."
+
+To point VSCode to my project, I click `File > Open Folder`. I navigate to the folder that holds `Cargo.toml` and the `src` directory. 
+
+Now I am all set up!
