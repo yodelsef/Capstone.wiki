@@ -14,12 +14,12 @@ I downloaded an .iso for Ubuntu 22.04, and used it to create the virtual machine
 > This was taken from my tech journal repo
 1. Install Git on your box
 ```
-apt get update
-apt install git -y
+# apt update
+# apt install git -y
 ```
 2. Create an RSA keypair
 ```
-ssh-keygen
+$ ssh-keygen
 ```
 3. Copy the /home/user/.ssh/id_rsa.pub text
 4. Go to GitHub repository settings
@@ -34,14 +34,67 @@ ssh-keygen
 ## Pushing Files
 1. First time, run:
 ```
-git config --global user.name "(username)"
+$ git config --global user.name "(username)"
 ``` 
 ```
-git config --global user.email "(email)"
+$ git config --global user.email "(email)"
 ```
 2. Use <code>git add (file/directory)</code>. Optionally, can use <code>git add .</code> to add all files.
 3. Run a <code>git commit -m "Message"</code>
 4. Finally, run <code>git push</code>
 
-# VSCode/Rust
-I opened up Firefox to search for and install 
+# Rust + VSCode
+I opened up Firefox to search for and install [VSCode](https://code.visualstudio.com/download).
+
+and [Rust](https://www.rust-lang.org/tools/install). 
+
+The first command I run is:
+```
+$ sudo apt get install rustc rust-src -y
+```
+
+Then, in a new directory, I create a file called `test.rs`. I open it with nano and enter the following code:
+```
+fn main() {
+ println!("Hello World.");
+}
+```
+
+To test if Rust is working properly, I first compile the program:
+```
+rustc test.rs
+```
+
+The compiler creates a new binary file called `test`. To run I type:
+```
+$ ./test
+```
+
+## Creating the Project with Cargo
+Install Cargo:
+```
+$ sudo apt install cargo
+```
+
+Create the project:
+```
+$ cargo new NetForcast
+```
+> 💡 This creates the project. There is a `Cargo.toml` file, which has information on dependecies for the project. There is also a `src` folder. This folder contains a file called `main.rs`. It already contains a hello world function.
+
+Compile the code:
+```
+$ cargo run
+```
+> 💡 A new folder is created alongside src called `target`. This contains a new directory structure, aka a "crate."
+
+Navigate to the `debug` folder, then run the code:
+```
+./NetForcast
+```
+
+To clean up the target directory, run:
+```
+cargo clean
+```
+> 💡 Cargo is a very powerful package manager for Rust, and will come into use in my project.
