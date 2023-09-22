@@ -33,8 +33,12 @@ ssh-keygen
 
 ## Pushing Files
 1. First time, run:
-```git config --global user.name "(username)"``` 
-```git config --global user.email "(email)"```
+```
+git config --global user.name "(username)"
+``` 
+```
+git config --global user.email "(email)"
+```
 2. Use <code>git add (file/directory)</code>. Optionally, can use <code>git add .</code> to add all files.
 3. Run a <code>git commit -m "Message"</code>
 4. Finally, run <code>git push</code>
