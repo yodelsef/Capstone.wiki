@@ -13,14 +13,14 @@ I downloaded an .iso for Ubuntu 22.04, and used it to create the virtual machine
 # Git Clone
 > This was taken from my tech journal repo
 1. Install Git on your box
-<pre>
+```
 apt get update
 apt install git -y
-</pre>
+```
 2. Create an RSA keypair
-<pre>
+```
 ssh-keygen
-</pre>
+```
 3. Copy the /home/user/.ssh/id_rsa.pub text
 4. Go to GitHub repository settings
 5. Click "Add deploy key" 
@@ -32,9 +32,12 @@ ssh-keygen
 11. On the linux device, run <code>git clone git@github.com...</code>
 
 ## Pushing Files
-1. First time, run <code>git config --global user.name "(username)"</code> and <code>git config --global user.email "(email)"</code>.
+1. First time, run:
+```git config --global user.name "(username)"``` 
+```git config --global user.email "(email)"```
 2. Use <code>git add (file/directory)</code>. Optionally, can use <code>git add .</code> to add all files.
 3. Run a <code>git commit -m "Message"</code>
 4. Finally, run <code>git push</code>
 
 # VSCode/Rust
+I opened up Firefox to search for and install 
