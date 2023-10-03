@@ -1,4 +1,4 @@
-This is my reference page for coding in Rust. 
+This is my reference page for coding in Rust. I used this [YouTube video](https://www.youtube.com/watch?v=ygL_xcavzQ4) by Derek Banas and the official [Rust book](https://doc.rust-lang.org/book/title-page.html).
 
 # Using (Importing) Crates (Libraries)
 
@@ -19,7 +19,7 @@ rand = "0.8.5"
 ```
 
 ## crates.io
-Can go to (crate.io)[https://crate.io] to find the correct version number to list in TOML file.
+Can go to [crate.io](https://crate.io) to find the correct version number to list in TOML file.
 
 # Data Types
 enum - A type that has a fixed number of possible values
@@ -38,16 +38,32 @@ Defining a mutable variable:
 let greeting = "Nice to meet you";
 ```
 
+# Built-In Functions/Macros
+## println
+Prints text to the screen. Here is an example:
+```
+println!("What is your name?");
+```
+To insert varaiables:
+```
+println!("Hello {}! {}", name.trim_end(), greeting);
+```
+>💡The `{}` denotes where a variable will be added. They are then specified as parameters with commas. You could instead specify the variable inside the brackets, but I will be following the above syntax. (Ex. {name.trim_end()})
+>💡`trim_end` will remove any whitespace to the right, as Rust tends to create new blank lines.
 
 
-#  Defining Main
+
+#  Defining Functions
+Every functiom starts with `fn` and uses the `()` and `{}`.  An `!` denotes a macro.
+
+## Main
 The `main` function is defined as follows:
 ```
 fn main() {
     println!("Hello, world!");
 }
 ```
->💡Every functiom starts with `fn` and uses the `()` and `{}`. An `!` denotes a macro.
+
 
 
 
