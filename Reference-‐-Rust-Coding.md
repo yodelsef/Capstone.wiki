@@ -22,21 +22,44 @@ rand = "0.8.5"
 Can go to [crate.io](https://crate.io) to find the correct version number to list in TOML file.
 
 # Data Types
-enum - A type that has a fixed number of possible values
+Rust is statically typed, which means all types MUST be defined. Rust will attempt to insert the data type declaration for you. For example, if you are defining a variable and start typing double quotes, it will automatically insert the code needed to specify the data type. 
 
+* enum - A type that has a fixed number of possible values, sometimes the result of a function
+* Unsigned integers - Integers that can be zero or positive. Defined as "u" followed by a number of bits such as 8, 16, 32, 64, 128 or just "size", which takes the bit number of your operating system (likely 64).
+* Signed integers - Integers that can be negative, zero, or positive. Defined as "i" followed by a number of bits such as 8, 16, 32, 64, 128, or just "size", which takes the bit number of your operating system (likely 64).
+* Float - Used for decimal values. Defined as a "f" followed by a number of bits such as 8, 16, 32, 64, 128, or
+* String - Defined by double quotes
 
 
 # Variables
+## Mutable 
 By default, all varaiables in Rust are immutable (they cannot be changed). You can get around this by defining a mutable variable as follows:
 ```
 let mut name = String::new();
 ```
 >💡It is much easier to tell when a variable is changing when using immutable variables. This aids in debugging.
 
+## Immutable
 Defining a mutable variable:
 ```
 let greeting = "Nice to meet you";
 ```
+
+## Constants
+Defined as follows:
+```
+const ONE_MIL = 1_000_000;
+```
+>💡 Constant variables are usually defined in all caps. Also, `_` can be used in place of commas, and they will not be displayed when printed.
+
+Can define the data type as follows:
+```
+const ONE_MIL: u32 = 1_000_000;
+const PI: f32 = 3.141592;
+```
+>💡
+
+
 
 # Built-In Functions/Macros
 ## println
