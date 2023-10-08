@@ -2,7 +2,7 @@ This is my reference page for coding in Rust. I used this [YouTube video](https:
 
 
 
-# Using (Importing) Crates (Libraries)
+# Using (Importing) Crate Libraries
 
 To import all public items under a specific library
 ```
