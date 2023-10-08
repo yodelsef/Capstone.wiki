@@ -357,9 +357,15 @@ let(v1, v2, v3) = my_tuple;
 >💡 From the above tuple, 47 will be held in `v1`, "Derek" will be held in `v2`, and 50,000 will be held in `v3`.
 
 ## Vector
+Like arrays because, if mutable, they can grow. Vectors can only store data of one data type.
+
 Defining an empty vector (signed integer type):
 ```
-let mut v: Vec<i32> = Vec::new();
+let mut v1: Vec<i32> = Vec::new();
+```
+Defining a vector with some data:
+```
+let mut vec2 = vec![1,2,3,4];
 ```
 Vectors can also be assigned with functions. This this example, we are creating a vector of characters from an already existing string, `st3`:
 ```
