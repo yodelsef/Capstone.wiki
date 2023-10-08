@@ -74,13 +74,27 @@ Can be defined starting with an `_`.
 
 # Operators
 ## Basic Operators
-`+` - addition
-<br>`-` - subraction
-<br>`*` - multiplication
-<br>`/` - division
-<br>`%` - modulo (remainder)
+* `+` - addition
+* `-` - subraction
+* `*` - multiplication
+* `/` - division
+* `%` - modulus (remainder)
 
-## Shorthand Operators
+## Assignment Operators
+- `=`   - Assign
+- `+=`  - Add and assign
+- `-=`  - Subtract and assign
+- `*=`  - Multiply and assign
+- `/=`  - Divide and assign
+- `%=`  - Remainder and assign
+- `&=`  - Bitwise AND and assign
+- `|=`  - Bitwise OR and assign
+- `^=`  - Bitwise XOR and assign
+- `<<=` - Left shift and assign
+- `>>=` - Right shift and assign
+
+
+### Example
 `+=` can be used to reassign a varaible "plus n". For example:
 ```
 let mut num_3: u32 = 5;
@@ -96,6 +110,33 @@ num_3 *= 2
 >💡 This is the same as `num_3 = num_3 * 2`
 
 
+## Logical Operators
+* `||` - OR
+* `&&` - AND
+* `!`  - NOT
+
+## Relational Operators
+- `==` - Equal to
+- `!=` - Not equal to
+- `<`  - Less than
+- `<=` - Less than or equal to
+- `>`  - Greater than
+- `>=` - Greater than or equal to
+
+## Bitwise Operators
+- `&`  - Bitwise AND
+- `|`  - Bitwise OR
+- `^`  - Bitwise XOR
+- `<<` - Left shift
+- `>>` - Right shift
+
+
+## Unary Operators
+- `-`  - Negation (for numbers)
+- `!`  - Logical NOT (for booleans, as previously mentioned)
+
+
+
 
 # Built-In Functions/Macros
 ## println
@@ -109,6 +150,30 @@ println!("Hello {}! {}", name.trim_end(), greeting);
 ```
 >💡The `{}` denotes where a variable will be added. They are then specified as parameters with commas. You could instead specify the variable inside the brackets, but I will be following the above syntax. (Ex. {name.trim_end()})
 <br>💡`trim_end` will remove any whitespace to the right, as Rust tends to create new blank lines.
+
+
+
+# Utilizing Crates/Modules
+## Random Number Example w/ Range
+```
+let random_num = rand::thread_rnd().gen_range(1..101);
+```
+>💡 The `gen_range()` above is the same as this: `gen_range(1..=100)`. 
+
+
+
+# Conditionals
+Defined:
+```
+if (age >= 1) && (age <= 18){
+    println!("You are a child!");
+} else if (age == 21) || (age == 50){
+    println!("You are middle-aged!");
+} else {
+    println!("You are old!");
+}
+```
+
 
 
 
