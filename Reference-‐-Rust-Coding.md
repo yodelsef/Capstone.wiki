@@ -29,15 +29,15 @@ Can go to [crate.io](https://crate.io) to find the correct version number to lis
 Rust is statically typed, which means all types MUST be defined. Rust will attempt to insert the data type declaration for you. For example, if you are defining a variable and start typing double quotes, it will automatically insert the code needed to specify the data type. 
 
 * enum - A type that has a fixed number of possible values, sometimes the result of a function
-* Unsigned integers - Integers that can be zero or positive. Defined as "u" followed by a number of bits such as 8, 16, 32, 64, 128 or just "size", which takes the bit number of your operating system (likely 64). `:u32`
-* Signed integers - Integers that can be negative, zero, or positive. Defined as "i" followed by a number of bits such as 8, 16, 32, 64, 128, or just "size", which takes the bit number of your operating system (likely 64). `: i32`
-* Float - Used for decimal values. Defined as a "f" followed by a number of bits such as 8, 16, 32, 64, 128, or just "size" which takes the bit number of your operating system (likely 64). `: f32`
+* Unsigned integers - Integers that can be zero or positive. Defined as "u" followed by a number of bits such as 8, 16, 32, 64, 128 or just "size", which takes the bit number of your operating system (likely 64). 
+* Signed integers - Integers that can be negative, zero, or positive. Defined as "i" followed by a number of bits such as 8, 16, 32, 64, 128, or just "size", which takes the bit number of your operating system (likely 64). 
+* Float - Used for decimal values. Defined as a "f" followed by a number of bits such as 8, 16, 32, 64, 128, or just "size" which takes the bit number of your operating system (likely 64). 
     * A 32 bit float will have 6 digits of percision, while a 64 bit float will have 14 digits of percision.
-* String - Defined by double quotes `: &str`
-* Character - Defined with single quotes. `: char`
-* Boolean - Defined as `true` or `false`. `: bool`
+* String - Defined by double quotes 
+* Character - Defined with single quotes. 
+* Boolean - Defined as `true` or `false`. 
 
-
+>💡 To get the maximum value of a signed or unsigned integer, follow this syntax: `=i32::MAX`. Can be used in a range like `65..=i32::MAX`
 
 # Variables
 Variables are defined with the `let` keyword
@@ -135,7 +135,17 @@ num_3 *= 2
 - `-`  - Negation (for numbers)
 - `!`  - Logical NOT (for booleans, as previously mentioned)
 
-
+## Ternary Operators
+Ternary operators are essentially a one line if-else statement that can set the value of a variable based on the conditional statement. For example:
+```
+let can_vote = if my_age >= 18{
+    true
+} else {
+    false
+};
+```
+>💡 The value of `can_vote` can be true or false, depending on the value of `my_age`.
+<br>💡 Also, true/false does NOT need a semicolon here because we are only providing the boolean value
 
 
 # Built-In Functions/Macros
@@ -162,8 +172,19 @@ let random_num = rand::thread_rnd().gen_range(1..101);
 
 
 
-# Conditionals
-Defined:
+# Loops/Conditionals
+## If
+`If` statement is defined as:
+```
+if (condition){
+    (action)
+} else if (condition){
+    (action)
+} else {
+    (action)
+}
+```
+For example:
 ```
 if (age >= 1) && (age <= 18){
     println!("You are a child!");
@@ -173,6 +194,21 @@ if (age >= 1) && (age <= 18){
     println!("You are old!");
 }
 ```
+## For
+
+## While
+
+## Match
+```
+let age2 = 8;
+match age2 {
+    1..=18 => println!("Important Birthday"),
+    21 || 50 => println!("Important Birthday"),
+    _ => 
+};
+```
+>💡 This is basically formatted as `condition => action`. 
+<br>💡The `_` is like an 'else' for the match loop. It is best practice to always use one of these
 
 
 
@@ -198,5 +234,3 @@ io::stdin().read_line(&mut name)
 ```
 >💡`read_line` function recieves name, and the `&` symbol defines that it is a reference to the variable. This means that `read_line` can write to the varaiable. This should be used when working with mutable varaibles.
 <br>💡`read_line` returns something called "Result". This is an `enum` type, and can either return `Ok` or `Error`. 
-
-
