@@ -1,5 +1,7 @@
 This is my reference page for coding in Rust. I used this [YouTube video](https://www.youtube.com/watch?v=ygL_xcavzQ4) by Derek Banas and the official [Rust book](https://doc.rust-lang.org/book/title-page.html).
 
+
+
 # Using (Importing) Crates (Libraries)
 
 To import all public items under a specific library
@@ -21,6 +23,8 @@ rand = "0.8.5"
 ## crates.io
 Can go to [crate.io](https://crate.io) to find the correct version number to list in TOML file.
 
+
+
 # Data Types
 Rust is statically typed, which means all types MUST be defined. Rust will attempt to insert the data type declaration for you. For example, if you are defining a variable and start typing double quotes, it will automatically insert the code needed to specify the data type. 
 
@@ -28,6 +32,7 @@ Rust is statically typed, which means all types MUST be defined. Rust will attem
 * Unsigned integers - Integers that can be zero or positive. Defined as "u" followed by a number of bits such as 8, 16, 32, 64, 128 or just "size", which takes the bit number of your operating system (likely 64). `:u32`
 * Signed integers - Integers that can be negative, zero, or positive. Defined as "i" followed by a number of bits such as 8, 16, 32, 64, 128, or just "size", which takes the bit number of your operating system (likely 64). `: i32`
 * Float - Used for decimal values. Defined as a "f" followed by a number of bits such as 8, 16, 32, 64, 128, or just "size" which takes the bit number of your operating system (likely 64). `: f32`
+    * A 32 bit float will have 6 digits of percision, while a 64 bit float will have 14 digits of percision.
 * String - Defined by double quotes `: &str`
 * Character - Defined with single quotes. `: char`
 * Boolean - Defined as `true` or `false`. `: bool`
@@ -35,6 +40,7 @@ Rust is statically typed, which means all types MUST be defined. Rust will attem
 
 
 # Variables
+Variables are defined with the `let` keyword
 ## Mutable 
 By default, all varaiables in Rust are immutable (they cannot be changed). You can get around this by defining a mutable variable as follows:
 ```
@@ -61,8 +67,34 @@ const ONE_MIL: u32 = 1_000_000;
 const PI: f32 = 3.141592;
 ```
 
-## Placeholders
+## Placeholders/Ignore Unused Variable
 Can be defined starting with an `_`. 
+
+
+
+# Operators
+## Basic Operators
+`+` - addition
+<br>`-` - subraction
+<br>`*` - multiplication
+<br>`/` - division
+<br>`%` - modulo (remainder)
+
+## Shorthand Operators
+`+=` can be used to reassign a varaible "plus n". For example:
+```
+let mut num_3: u32 = 5;
+num_3 += 1;
+```
+>💡 This would be the same as `num_3 = num_3 + 1`
+
+This can be done with all other operators:
+```
+let mut num_3: u32 = 5;
+num_3 *= 2
+```
+>💡 This is the same as `num_3 = num_3 * 2`
+
 
 
 # Built-In Functions/Macros
@@ -90,7 +122,6 @@ fn main() {
     println!("Hello, world!");
 }
 ```
-
 
 
 
