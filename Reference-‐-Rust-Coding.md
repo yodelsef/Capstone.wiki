@@ -28,15 +28,92 @@ Can go to [crate.io](https://crate.io) to find the correct version number to lis
 # Data Types
 Rust is statically typed, which means all types MUST be defined. Rust will attempt to insert the data type declaration for you. For example, if you are defining a variable and start typing double quotes, it will automatically insert the code needed to specify the data type. 
 
-* enum - A type that has a fixed number of possible values, sometimes the result of a function
-* Unsigned integers - Integers that can be zero or positive. Defined as "u" followed by a number of bits such as 8, 16, 32, 64, 128 or just "size", which takes the bit number of your operating system (likely 64). 
-* Signed integers - Integers that can be negative, zero, or positive. Defined as "i" followed by a number of bits such as 8, 16, 32, 64, 128, or just "size", which takes the bit number of your operating system (likely 64). 
-* Float - Used for decimal values. Defined as a "f" followed by a number of bits such as 8, 16, 32, 64, 128, or just "size" which takes the bit number of your operating system (likely 64). 
-    * A 32 bit float will have 6 digits of percision, while a 64 bit float will have 14 digits of percision.
-* String - Defined by double quotes 
-* Character - Defined with single quotes. 
-* Boolean - Defined as `true` or `false`. 
+## Enum
+`enum` - A custom type that can be defined. Sometimes this is also used by functions to return values.
+### Defining
+```
+enum Days {
+    Monday,
+    Tuesday,
+    Wednesday,
+    Thursday,
+    Friday,
+    Saturday,
+    Sunday
+}
+```
+### impl
+`impl` can be used to create methods for your custom data types. For example:
+```
+impl Day {
+    fn is_weekend(&self) -> bool {
+        match self {
+            Day::Saturday | Day::Sunday => true,
+            _ => false
+        }
+    }
+}
+```
+>💡 `&self` allows the method to read the type, which is required. 
+<br>💡 `->` specifies the return type (boolean in this case)
+<br>💡 The match loop reads like 'check the value of self, if it is "Saturday" of the type "Day" or "Sunday" of the type "Day" then return true, if anything else, return false'
 
+### Utilizing
+Method 1: 
+```
+let today:Day = Day::Monday;
+match today {
+    Day::Monday => println!("Example text"),
+    Day::Tuesday => println!("Example text"),
+    Day::Wednesday => println!("Example text"),
+    Day::Thursday => println!("Example text"),
+    Day::Friday => println!("Example text"),
+    Day::Saturday => println!("Example text"),
+    Day::Sunday => println!("Example text")
+}
+```
+Method 2:
+```
+let today:Day = Day::Monday;
+println!("Is today the weekend : {}", today.is_weekend());
+```
+>💡 Output: Is today the weekend : false
+
+## Integers (Unsigned)
+`Unsigned integers` - Integers that can be zero or positive. Defined as "u" followed by a number of bits such as 8, 16, 32, 64, 128 or just "size", which takes the bit number of your operating system (likely 64). 
+
+## Integers (Signed)
+`Signed integers` - Integers that can be negative, zero, or positive. Defined as "i" followed by a number of bits such as 8, 16, 32, 64, 128, or just "size", which takes the bit number of your operating system (likely 64). 
+
+## Floats
+`Float` - Used for decimal values. Defined as a "f" followed by a number of bits such as 8, 16, 32, 64, 128, or just "size" which takes the bit number of your operating system (likely 64). 
+    * A 32 bit float will have 6 digits of percision, while a 64 bit float will have 14 digits of percision.
+
+## String
+`String` - Defined by double quotes. There are two types of strings:
+* `String` - is a vector of bytes that can be changed
+* `&str` - a pointer to the string that simply will reference the `String`
+### Defining
+A string of random characters (create and assign in the same line):
+```
+let st3 = String::from("x r t b h k k a m c");
+```
+### Getting Slices
+```
+let st6 = &st5[0..6];
+```
+### Combining Strings
+Can utilize the `+` operator to combine strings. For example:
+```
+let st8 = st6 + &st7;
+```
+>💡 In this case, st6 will not exist after this line. This is because it is now part of st8. Because we only referenced st7, it still exists.
+
+## Character
+* Character - Defined with single quotes. 
+
+## Boolean
+* Boolean - Defined as `true` or `false`. 
 >💡 To get the maximum value of a signed or unsigned integer, follow this syntax: `=i32::MAX`. Can be used in a range like `65..=i32::MAX`
 
 # Variables
@@ -148,29 +225,6 @@ let can_vote = if my_age >= 18{
 <br>💡 Also, true/false does NOT need a semicolon here because we are only providing the boolean value
 
 
-# Built-In Functions/Macros
-## println
-Prints text to the screen. Here is an example:
-```
-println!("What is your name?");
-```
-To insert varaiables:
-```
-println!("Hello {}! {}", name.trim_end(), greeting);
-```
->💡The `{}` denotes where a variable will be added. They are then specified as parameters with commas. You could instead specify the variable inside the brackets, but I will be following the above syntax. (Ex. {name.trim_end()})
-<br>💡`trim_end` will remove any whitespace to the right, as Rust tends to create new blank lines.
-
-
-
-# Utilizing Crates/Modules
-## Random Number Example w/ Range
-```
-let random_num = rand::thread_rnd().gen_range(1..101);
-```
->💡 The `gen_range()` above is the same as this: `gen_range(1..=100)`. 
-
-
 
 # Loops/Conditionals
 ### Loop Flow Control Statements
@@ -202,6 +256,9 @@ if (age >= 1) && (age <= 18){
 ## For
 
 ## While
+```
+
+```
 
 ## Match
 Example of defining a match loop:
@@ -231,7 +288,8 @@ match my_age.cmp(&voting_age){
 loop()
 
 
-# Arrays/Lists/Vectors
+
+# Lists
 ## Arrays
 Elements in an array must be of the same data type. They also have a fixed size. They are defined using square brackets:
 ```
@@ -246,6 +304,7 @@ To get the length of an array, use the `len()` function:
 println!("Length : {}", arr_1.len());
 ```
 ### Looping Through An Array
+Using `loop`:
 ```
 let arr_2 = [1,2,3,4,5,6,7,8,9];
 let mut loop_idx = 0;
@@ -261,10 +320,113 @@ loop {
     loop_idx +=1;
 }
 ```
+Using `while`:
+```
+let arr_2 = [1,2,3,4,5,6,7,8,9];
+let mut loop_idx = 0;
+while loop_idx < arr_2.len(){
+    println!("Arr : {}", arr_2[loop_idx]);
+    loop_idx += 1;
+}
+```
+Using `for`:
+```
+let arr_2 = [1,2,3,4,5,6,7,8,9];
+let mut loop_idx = 0;
+for val in arr_2.iter() {
+    println!("Val : {}", val);
+}
+```
+## Tuple
+When definint a tuple, you must define what data types you are going to store inside of it. 
+
+Defining a tuple type:
+```
+let my_tuple: (u8, String, f64) = (47, "Derek".to_string(), 50_000.00);
+```
+
+To print the first value from a tuple:
+```
+println!("Name : {}", my_tuple.1);
+```
+
+Assign values to multiple tuples at once:
+```
+let(v1, v2, v3) = my_tuple;
+```
+>💡 From the above tuple, 47 will be held in `v1`, "Derek" will be held in `v2`, and 50,000 will be held in `v3`.
 
 ## Vector
+Defining an empty vector (signed integer type):
+```
+let mut v: Vec<i32> = Vec::new();
+```
+Vectors can also be assigned with functions. This this example, we are creating a vector of characters from an already existing string, `st3`:
+```
+let mut v1: Vec<char> = st3.chars().collect();
+```
 
 ## LinkedList
+
+
+
+# Built-In Functions/Macros
+## println
+Prints text to the screen. Here is an example:
+```
+println!("What is your name?");
+```
+To insert varaiables:
+```
+println!("Hello {}! {}", name.trim_end(), greeting);
+```
+>💡The `{}` denotes where a variable will be added. They are then specified as parameters with commas. You could instead specify the variable inside the brackets, but I will be following the above syntax. (Ex. {name.trim_end()})
+<br>💡`trim_end` will remove any whitespace to the right, as Rust tends to create new blank lines.
+
+## Conversions (Casting)
+* `as` - Can be used to convert to different (but must be similar) data types. It is a cheap method of casting. For example:
+```
+let int3_u32: u32 = (int_u8 as u32) + (in2_u8 as u32);
+```
+>💡 This casting is required because, if the two integers added are more than 255, it will wrap around and overflow into the wrong number. Converting them to u32 types and then adding prevents this possibility. 
+
+* to_string() - Converts to a String. Used like: `let mut st5: String = st4.to_string();`
+* as_bytes() - Convert a string to an array of bytes 
+
+## Built-in Functions for Strings/Characters
+* push() - Will insert specified character to the end of a string. Used like `st1.push('A');`
+* push_str() - Will insert specified string to the end of a string. Used like `st1.push_str(" word");`
+* split_whitespace() - Will split a string into words based on spaces as delimeters. Used like:
+```
+for word in st1.split_whitespace(){
+    println!("{}", word)
+}
+```
+* replace() - Used to replace text from one string with different text. Used like: `let st2 = st1.replace("A", "Another");`
+* clear() - IF MUTABLE, can delete values in a string. Used like: `st5.clear();`
+
+
+## Built-in Functions for Lists
+* sort() - Used to sort a list. Used like: `v1.sort();`
+* dedup(); - Used to grab only unique values from a list. Used like: `v1.dedup();`
+
+
+## Functions That Return Iterators
+* bytes() - Used to iterate over each byte of a string. Used like: 
+```
+for char in st8.bytes(){
+    println!("{}", char);
+}
+```
+
+
+
+# Utilizing Crates/Modules
+## Random Number Example w/ Range
+```
+let random_num = rand::thread_rnd().gen_range(1..101);
+```
+>💡 The `gen_range()` above is the same as this: `gen_range(1..=100)`. 
 
 
 #  Defining Functions
