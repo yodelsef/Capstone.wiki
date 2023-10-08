@@ -25,10 +25,13 @@ Can go to [crate.io](https://crate.io) to find the correct version number to lis
 Rust is statically typed, which means all types MUST be defined. Rust will attempt to insert the data type declaration for you. For example, if you are defining a variable and start typing double quotes, it will automatically insert the code needed to specify the data type. 
 
 * enum - A type that has a fixed number of possible values, sometimes the result of a function
-* Unsigned integers - Integers that can be zero or positive. Defined as "u" followed by a number of bits such as 8, 16, 32, 64, 128 or just "size", which takes the bit number of your operating system (likely 64).
-* Signed integers - Integers that can be negative, zero, or positive. Defined as "i" followed by a number of bits such as 8, 16, 32, 64, 128, or just "size", which takes the bit number of your operating system (likely 64).
-* Float - Used for decimal values. Defined as a "f" followed by a number of bits such as 8, 16, 32, 64, 128, or
-* String - Defined by double quotes
+* Unsigned integers - Integers that can be zero or positive. Defined as "u" followed by a number of bits such as 8, 16, 32, 64, 128 or just "size", which takes the bit number of your operating system (likely 64). `:u32`
+* Signed integers - Integers that can be negative, zero, or positive. Defined as "i" followed by a number of bits such as 8, 16, 32, 64, 128, or just "size", which takes the bit number of your operating system (likely 64). `: i32`
+* Float - Used for decimal values. Defined as a "f" followed by a number of bits such as 8, 16, 32, 64, 128, or just "size" which takes the bit number of your operating system (likely 64). `: f32`
+* String - Defined by double quotes `: &str`
+* Character - Defined with single quotes. `: char`
+* Boolean - Defined as `true` or `false`. `: bool`
+
 
 
 # Variables
@@ -57,8 +60,9 @@ Can define the data type as follows:
 const ONE_MIL: u32 = 1_000_000;
 const PI: f32 = 3.141592;
 ```
->💡
 
+## Placeholders
+Can be defined starting with an `_`. 
 
 
 # Built-In Functions/Macros
@@ -72,7 +76,7 @@ To insert varaiables:
 println!("Hello {}! {}", name.trim_end(), greeting);
 ```
 >💡The `{}` denotes where a variable will be added. They are then specified as parameters with commas. You could instead specify the variable inside the brackets, but I will be following the above syntax. (Ex. {name.trim_end()})
->💡`trim_end` will remove any whitespace to the right, as Rust tends to create new blank lines.
+<br>💡`trim_end` will remove any whitespace to the right, as Rust tends to create new blank lines.
 
 
 
@@ -97,6 +101,6 @@ io::stdin().read_line(&mut name)
     .expect("Didn't recieve input");
 ```
 >💡`read_line` function recieves name, and the `&` symbol defines that it is a reference to the variable. This means that `read_line` can write to the varaiable. This should be used when working with mutable varaibles.
->💡`read_line` returns something called "Result". This is an `enum` type, and can either return `Ok` or `Error`. 
+<br>💡`read_line` returns something called "Result". This is an `enum` type, and can either return `Ok` or `Error`. 
 
 
