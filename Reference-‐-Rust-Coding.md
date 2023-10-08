@@ -173,6 +173,11 @@ let random_num = rand::thread_rnd().gen_range(1..101);
 
 
 # Loops/Conditionals
+### Loop Flow Control Statements
+* `break` - Exits the loop prematurely.
+* `continue` - Skips the rest of the current iteration.
+* `return` - Exits both the loop and the surrounding function.
+
 ## If
 `If` statement is defined as:
 ```
@@ -199,6 +204,7 @@ if (age >= 1) && (age <= 18){
 ## While
 
 ## Match
+Example of defining a match loop:
 ```
 let age2 = 8;
 match age2 {
@@ -210,7 +216,55 @@ match age2 {
 >💡 This is basically formatted as `condition => action`. 
 <br>💡The `_` is like an 'else' for the match loop. It is best practice to always use one of these
 
+### Compare (.cmp)
+```
+let my_age = 18;
+let voting_age = 18;
+match my_age.cmp(&voting_age){
+    Ordering::Less => println!("Can't Vote"),
+    Ordering::Greater => println!("Can Vote"),
+    Ordering::Equal => println!("You gained the right to vote"),
+};
+```
 
+## Loop
+loop()
+
+
+# Arrays/Lists/Vectors
+## Arrays
+Elements in an array must be of the same data type. They also have a fixed size. They are defined using square brackets:
+```
+let arr_1 = [1,2,3,4];
+```
+To print an index of the list, use the following syntax:
+```
+println!(1st : {}", arr_1[0]);
+```
+To get the length of an array, use the `len()` function:
+```
+println!("Length : {}", arr_1.len());
+```
+### Looping Through An Array
+```
+let arr_2 = [1,2,3,4,5,6,7,8,9];
+let mut loop_idx = 0;
+loop {
+    if arr_2[loop_idx] % 2 == 0
+        loop_idx +=1;
+        continue;
+    }
+    if arr_2[loop_idx] == 9{
+        break;
+    }
+    println!("Val : {}", arr_2[loop_idx]);
+    loop_idx +=1;
+}
+```
+
+## Vector
+
+## LinkedList
 
 
 #  Defining Functions
