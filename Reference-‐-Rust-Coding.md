@@ -371,6 +371,20 @@ Vectors can also be assigned with functions. This this example, we are creating 
 ```
 let mut v1: Vec<char> = st3.chars().collect();
 ```
+### Verifying that values exist
+```
+let second: &i32 = &vec2[1];
+match vec2.get(1){
+    Some(second) => println!("2nd : {}", second),
+    None => println!("No second value"),
+}
+```
+### Changing values via loop
+```
+for i in &mut vec2 {
+    *i *= 2;
+}
+```
 
 ## LinkedList
 
@@ -414,7 +428,8 @@ for word in st1.split_whitespace(){
 
 ## Built-in Functions for Lists
 * sort() - Used to sort a list. Used like: `v1.sort();`
-* dedup(); - Used to grab only unique values from a list. Used like: `v1.dedup();`
+* dedup() - Used to grab only unique values from a list. Used like: `v1.dedup();`
+* push() - Used to add a value to the end of a list
 
 
 ## Functions That Return Iterators
