@@ -44,36 +44,17 @@ $ git config --global user.email "(email)"
 4. Finally, run <code>git push</code>
 
 # Rust + VSCode
-I opened up Firefox to search for and install [VSCode](https://code.visualstudio.com/download).
-
-and [Rust](https://www.rust-lang.org/tools/install). 
+I opened up Firefox to search for and install [VSCode](https://code.visualstudio.com/download) and [Rust](https://www.rust-lang.org/tools/install). 
 
 The first command I run is:
 ```
-$ sudo apt get install rustc rust-src -y
+$ curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 ```
+>💡 Type `1` for default install
 
-Then, in a new directory, I create a file called `test.rs`. I open it with nano and enter the following code:
+Instead of restarting my shell, I just add the environment variable:
 ```
-fn main() {
- println!("Hello World.");
-}
-```
-
-To test if Rust is working properly, I first compile the program:
-```
-rustc test.rs
-```
-
-The compiler creates a new binary file called `test`. To run I type:
-```
-$ ./test
-```
-
-## Creating the Project with Cargo
-Install Cargo:
-```
-$ sudo apt install cargo
+source "$HOME/.cargo/env"
 ```
 
 Create the project:
