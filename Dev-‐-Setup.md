@@ -43,6 +43,12 @@ $ git config --global user.email "(email)"
 3. Run a <code>git commit -m "Message"</code>
 4. Finally, run <code>git push</code>
 
+# Required Package
+A C linker is required for Rust to run. To install it:
+```
+sudo apt install build-essential
+```
+
 # Rust + VSCode
 I opened up Firefox to search for and install [VSCode](https://code.visualstudio.com/download) and [Rust](https://www.rust-lang.org/tools/install). 
 
