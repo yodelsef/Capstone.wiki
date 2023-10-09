@@ -1,5 +1,7 @@
 This is my reference page for coding in Rust. I used this [YouTube video](https://www.youtube.com/watch?v=ygL_xcavzQ4) by Derek Banas and the official [Rust book](https://doc.rust-lang.org/book/title-page.html).
 
+Stopped at 59:30 on the video.
+
 
 
 # Using (Importing) Crate Libraries
