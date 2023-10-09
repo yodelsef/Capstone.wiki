@@ -452,8 +452,24 @@ let random_num = rand::thread_rnd().gen_range(1..101);
 >💡 The `gen_range()` above is the same as this: `gen_range(1..=100)`. 
 
 
-#  Defining Functions
-Every functiom starts with `fn` and uses the `()` and `{}`.  An `!` denotes a macro.
+# User-Defined Functions
+
+## Defining
+Every functiom starts with `fn` and uses the `()` and `{}`.  An `!` denotes a macro. The function should be defined outside of `main()`. Then, it can be referenced within `main()`.
+
+Basic syntax:
+```
+fn *name*(*param1_name*: *data type*, *param_n_name*: *data type*) -> *return data type* {
+    *code*
+}
+```
+Example:
+```
+fn get_sum_2(x: i32, y:i32) -> i32 {
+    x + y
+}
+```
+
 
 ## Main
 The `main` function is defined as follows:
