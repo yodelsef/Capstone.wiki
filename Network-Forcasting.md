@@ -1,4 +1,4 @@
-Welcome to the Capstone wiki!
+[Code](https://github.com/JoeyTaubert/Capstone)
 
 # Notes/Reference Pages
 * [Rust Coding](https://github.com/JoeyTaubert/Capstone/wiki/Reference-%E2%80%90-Rust-Coding)
