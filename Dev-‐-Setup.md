@@ -103,4 +103,9 @@ To install the `rust-analyzer` extension, I simply go to the "Extensions" tab an
 
 To point VSCode to my project, I click `File > Open Folder`. I navigate to the folder that holds `Cargo.toml` and the `src` directory. 
 
-Now I just run a final git push, and I am all set up!
+Finally, I sync up my GitHub repo:
+1. (In the project parent folder) `git add .`
+2. `git commit -m "Add rust_testing`
+3. `git push`
+
+Then I am all set up!
