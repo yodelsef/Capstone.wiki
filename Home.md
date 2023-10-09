@@ -1,8 +1,13 @@
 Welcome to the Capstone wiki!
 
-Notes/Reference Pages
+# Notes/Reference Pages
+[Rust Coding](https://github.com/JoeyTaubert/Capstone/wiki/Reference-%E2%80%90-Rust-Coding)
 
-Development Pages
+# Development Pages
+[Setup](https://github.com/JoeyTaubert/Capstone/wiki/Dev-%E2%80%90-Setup)
+[GUI](https://github.com/JoeyTaubert/Capstone/wiki/Dev-%E2%80%90-GUI)
 
-Other
-
+# Other
+[Potential Topic List](https://github.com/JoeyTaubert/Capstone/wiki/Potential-Topic-List) (To be removed)
+[Topic Decomposition](https://github.com/JoeyTaubert/Capstone/wiki/Topic-Decomposition)
+[References](https://github.com/JoeyTaubert/Capstone/wiki/References)
