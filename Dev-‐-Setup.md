@@ -78,20 +78,15 @@ $ sudo apt install cargo
 
 Create the project:
 ```
-$ cargo new NetForcast
+$ cargo new rust-testing --bin --vcs none
 ```
-> 💡 This creates the project. There is a `Cargo.toml` file, which has information on dependecies for the project. There is also a `src` folder. This folder contains a file called `main.rs`. It already contains a hello world function.
+> 💡 This creates the binary project. There is a `Cargo.toml` file, which has information on dependecies for the project. There is also a `src` folder. This folder contains a file called `main.rs`. It already contains a hello world function. I also did not want cargo to make a new GitHub repo, so I used the `--vsc none` option.
 
 Compile the code:
 ```
 $ cargo run
 ```
-> 💡 A new folder is created alongside src called `target`. This contains a new directory structure, aka a "crate."
-
-Navigate to the `debug` folder, then run the code:
-```
-./NetForcast
-```
+> 💡 A new folder is created alongside src called `target`. This contains a new directory structure, aka a "crate." Another option is to use `cargo build`, which compiles the code and outputs an executable file, but does not immediately run it.
 
 To clean up the target directory, run:
 ```
@@ -108,4 +103,4 @@ To install the `rust-analyzer` extension, I simply go to the "Extensions" tab an
 
 To point VSCode to my project, I click `File > Open Folder`. I navigate to the folder that holds `Cargo.toml` and the `src` directory. 
 
-Now I am all set up!
+Now I just run a final git push, and I am all set up!
