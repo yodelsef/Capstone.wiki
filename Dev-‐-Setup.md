@@ -59,7 +59,7 @@ source "$HOME/.cargo/env"
 
 Create the project:
 ```
-$ cargo new rust-testing --bin --vcs none
+$ cargo new rust-testing --vcs none
 ```
 > 💡 This creates the binary project. There is a `Cargo.toml` file, which has information on dependecies for the project. There is also a `src` folder. This folder contains a file called `main.rs`. It already contains a hello world function. I also did not want cargo to make a new GitHub repo, so I used the `--vsc none` option.
 
