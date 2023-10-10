@@ -102,6 +102,7 @@ To install `tshark`, I run:
 ```
 sudo apt install tshark -y
 ```
+>💡 This may be optional, but after installing I had to run `sudo dpkg-reconfigure wireshark-common` and select the "Yes" option.
 
 Then, I need to add my user to the wireshark group:
 ```
