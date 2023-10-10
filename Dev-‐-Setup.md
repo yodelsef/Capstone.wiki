@@ -108,5 +108,6 @@ Then, I need to add my user to the wireshark group:
 ```
 sudo usermod -aG wireshark joey
 ```
+>💡 This requires a re-log to take effect.
 
 Then I am all set up!
