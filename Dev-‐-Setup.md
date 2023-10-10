@@ -95,4 +95,17 @@ Finally, I sync up my GitHub repo:
 2. `git commit -m "Add rust_testing`
 3. `git push`
 
+## Wireshark/Tshark
+I first install Wireshark by heading to the Ubuntu Software app and searching for Wireshark. I can directly install it from here.
+
+To install `tshark`, I run:
+```
+sudo apt install tshark -y
+```
+
+Then, I need to add my user to the wireshark group:
+```
+sudo usermod -aG wireshark joey
+```
+
 Then I am all set up!
