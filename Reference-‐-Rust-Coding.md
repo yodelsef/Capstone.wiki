@@ -400,6 +400,8 @@ for i in &mut vec2 {
     *i *= 2;
 }
 ```
+>💡 Multiplies each value in the vector by 2
+>💡 You can also use the `len()` function to get the length: `vec2.len()`
 
 ## LinkedList
 
@@ -470,9 +472,11 @@ let random_num = rand::thread_rnd().gen_range(1..101);
 ## Defining
 Every functiom starts with `fn` and uses the `()` and `{}`.  An `!` denotes a macro. The function should be defined outside of `main()`. Then, it can be referenced within `main()`.
 
+Functions above the main() function can be called within main()
+
 Basic syntax:
 ```
-fn *name*(*param1_name*: *data type*, *param_n_name*: *data type*) -> *return data type* {
+fn *name*(*param1_name*: *data type*, *param_n_name*: *data type*) -> *return data type (required if returning a value)* {
     *code*
 }
 ```
@@ -482,6 +486,28 @@ fn get_sum_2(x: i32, y:i32) -> i32 {
     x + y
 }
 ```
+>💡 Note that no `;` is needed after `x + y`, this is because a statement doesn't evaluate to a function.
+
+To print:
+```
+fn main() {
+    println!("{}", get_sum_2(5,4));
+}
+```
+>💡 NOTE: You can also use the `return` keyword within the function to specify what to return. However, Rust utilizes something called an implicit return, which can be seen in `get_sum_2` above. Sometimes it can be useful to utilize when using an if statement, but it is not necessary. If you use return, you need to use a semicolon.
+
+To return two values, you must define both data types:
+```
+fn get_2(x: i32) -> (i32, i32) {
+    return (x+1, x+2);
+}
+
+fn main() {
+    let (val_1, val_2) = get_2(3);
+    println!("Nums: {} {}", val_1, val_2);
+}
+```
+>💡 Prints both numbers returned from `get_2`
 
 
 ## Main
