@@ -118,6 +118,19 @@ let st8 = st6 + &st7;
 * Boolean - Defined as `true` or `false`. 
 >💡 To get the maximum value of a signed or unsigned integer, follow this syntax: `=i32::MAX`. Can be used in a range like `65..=i32::MAX`
 
+## Array
+See [Array]()
+
+## Vector
+See [Vector]()
+
+## Tuple
+See [Tuple]()
+
+## LinkedList
+See [LinkedList]()
+
+
 # Variables
 Variables are defined with the `let` keyword
 ## Mutable 
