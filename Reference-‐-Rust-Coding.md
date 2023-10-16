@@ -119,16 +119,16 @@ let st8 = st6 + &st7;
 >💡 To get the maximum value of a signed or unsigned integer, follow this syntax: `=i32::MAX`. Can be used in a range like `65..=i32::MAX`
 
 ## Array
-See [Array]()
+See [Array](https://github.com/JoeyTaubert/Capstone/wiki/Reference-%E2%80%90-Rust-Coding#arrays)
 
 ## Vector
-See [Vector]()
+See [Vector](https://github.com/JoeyTaubert/Capstone/wiki/Reference-%E2%80%90-Rust-Coding#vector-1)
 
 ## Tuple
-See [Tuple]()
+See [Tuple](https://github.com/JoeyTaubert/Capstone/wiki/Reference-%E2%80%90-Rust-Coding#tuple-1)
 
 ## LinkedList
-See [LinkedList]()
+See [LinkedList](https://github.com/JoeyTaubert/Capstone/wiki/Reference-%E2%80%90-Rust-Coding#linkedlist-1)
 
 
 # Variables
