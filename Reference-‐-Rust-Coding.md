@@ -1,6 +1,6 @@
 This is my reference page for coding in Rust. I used this [YouTube video](https://www.youtube.com/watch?v=ygL_xcavzQ4) by Derek Banas and the official [Rust book](https://doc.rust-lang.org/book/title-page.html).
 
-Stopped at 59:30 on the video.
+Stopped at 1:11 on the video.
 
 
 
@@ -161,6 +161,30 @@ const PI: f32 = 3.141592;
 
 ## Placeholders/Ignore Unused Variable
 Can be defined starting with an `_`. 
+
+## Generics
+Mainly used when we want to create functions that can work wit multiple different types of data. Can be used with many data types like enums, traits, etc. 
+
+### Defining
+```
+fn get_sum_gen<T>(x: T, y: T) -> T {
+    return x + y;
+}
+```
+>💡 This will not work alone. We must change the form of the generics before working with it. This would be an "add" trait for our generic. It specifies the functionality of the addition operator for different data types.
+<br>💡 Also, this does not have to be "T", it can be most letters. It is just a stand-in generic type
+
+To allow us to perform addition with our generics we must make a few addtions:
+```
+use std::ops::Add;
+
+fn get_sum_gen<T:Add<Output = T>>(x: T, y: T) -> T {
+    return x + y;
+}
+
+# Then print in main
+```
+>💡 More resources [here](https://doc.rust-lang.org/book/ch10-00-generics.html)
 
 
 
@@ -404,7 +428,9 @@ for i in &mut vec2 {
 >💡 You can also use the `len()` function to get the length: `vec2.len()`
 
 ## LinkedList
+Similar to a vector in that it can grow/shrink dynamically. Is best in use cases where constant-time insertions or deletions from the beginning or end are more common than random access. 
 
+LinkedLists can also only store data of one type.
 
 
 # Built-In Functions/Macros
@@ -508,6 +534,22 @@ fn main() {
 }
 ```
 >💡 Prints both numbers returned from `get_2`
+
+### Using a List as a Parameter
+```
+fn sum_list(list: &[i32]) -> i32 {
+    let mut sum = 0;
+    for &val in list.iter(){
+        sum += &val;
+    }
+    sum #Implicit return
+}
+
+fn main() {
+    let num_list = vec![1,2,3,4,5];
+    println!("Sum of list = {}", sum_list(&num_list));
+}
+```
 
 
 ## Main
