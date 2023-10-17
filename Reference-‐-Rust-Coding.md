@@ -187,6 +187,17 @@ fn get_sum_gen<T:Add<Output = T>>(x: T, y: T) -> T {
 >💡 More resources [here](https://doc.rust-lang.org/book/ch10-00-generics.html)
 
 
+## Ownership
+In Rust, memory is managed through a system of ownership with rules that are checked at compile time. To understand this, you must understand two parts of memory:
+* Stack
+    * Stores values in a 'last in, first out' format
+    * Data on the stack must have a defined size
+* Heap
+    * When putting data on the heap, you request a certain amount of space
+    * The OS will find space available, and return an address for that space (this is called a pointer)
+
+
+
 
 # Operators
 ## Basic Operators
