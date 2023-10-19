@@ -1,6 +1,6 @@
 This is my reference page for coding in Rust. I used this [YouTube video](https://www.youtube.com/watch?v=ygL_xcavzQ4) by Derek Banas and the official [Rust book](https://doc.rust-lang.org/book/title-page.html).
 
-Stopped at 1:11 on the video.
+Stopped at 1:34 on the video.
 
 
 
@@ -130,6 +130,125 @@ See [Tuple](https://github.com/JoeyTaubert/Capstone/wiki/Reference-%E2%80%90-Rus
 ## LinkedList
 See [LinkedList](https://github.com/JoeyTaubert/Capstone/wiki/Reference-%E2%80%90-Rust-Coding#linkedlist-1)
 
+## Collection Types
+### Hashmap
+Stores key-value pairs. This type is great for fast lookup. It also is dynamically sized, and abides by Rust ownership principles. Using references to this data is ideal. 
+
+To use:
+`use std::collections::HashMap;`
+
+To define and insert key-value pairs:
+```
+let mut heroes = HashMap::new();
+heroes.insert("Superman", "Clark Kent");
+heroes.insert("Batman", "Bruce Wayne"); 
+heroes.insert("The Flash", "Barry Allen");
+```
+
+To iterate over:
+```
+for(k, v) in heroes.iter(){
+    println!("{} = {}", k, v)
+}
+```
+
+To get length:
+```
+heroes.len();
+```
+
+Check for a key in a specific HashMap:
+```
+if heroes.contains_key(&"Batman"){
+    let the_batman = heroes.get(&"Batman");
+    match the_batman {
+        Some(x) => println!("Batman is a hero"),
+        None => println!("Batman is not a hero"),
+    }
+}
+```
+
+## struct
+A custom data type that can store mutliple different types of data. 
+
+To define:
+```
+struct Customer{
+    name: String,
+    address: String,
+    balance: f32,
+}
+```
+
+To add a value:
+```
+let mut sam = Customer{
+    name: String::from("Sam Smith"),
+    address: String::from("555 Main St"),
+    balance: 234.50
+};
+```
+
+To change a value (must be defined mutable above):
+```
+bob.address = String::from("333 Main St")
+```
+
+Can accept multiple data types using generics:
+```
+struct Rectangle<T, U> {
+    length: T,
+    height: U,
+}
+let rec = Rectangle {
+    length: 4
+    height: 10.5
+};
+```
+
+## Traits
+Can tie struct properties to functions using traits. Functions within a trait can be used by any struct that uses the correct trait.
+
+To define:
+```
+trait Shape { 
+    fn new(length: f32, width: f32) -> Self: # This is called a constructor
+    fn area(&self) -> f32;
+}
+```
+>💡 Defines the things that anyone who utilizes "Shape" must do
+
+To utilize with a struct (using implement):
+```
+struct Rectangle {length f32, width: f32};
+struct Circle {length: f32, width: f32};
+
+impl Shape for Rectangle{
+    fn new(length: f32, width: f32) -> Rectangle {
+         return Rectangle{length, width};
+    }
+    fn area(&self) -> f32 {
+         return self.length * self.width;
+    }
+}
+
+impl Shape for Circle{
+    fn new(length: f32, width: f32) -> Circle{
+         return Circle{length, width};
+    }
+    fn area(&self) -> f32 {
+         return (self.length / 2.0).powf(2.0) * PI; # PI is defined as a constant at the top of program "const PI: f32 = 3.141592"
+    }
+}
+
+let rec: Rectangle = Shape::new(10.0, 10.0);
+let cir: Circle = Shape::new(10.0, 10.0)
+println!("Rec Area : {}", rec.area());
+println!("Cir Area : {}", cir.area());
+```
+
+
+
 
 # Variables
 Variables are defined with the `let` keyword
@@ -187,7 +306,7 @@ fn get_sum_gen<T:Add<Output = T>>(x: T, y: T) -> T {
 >💡 More resources [here](https://doc.rust-lang.org/book/ch10-00-generics.html)
 
 
-## Ownership
+## Ownership/Memory Management
 In Rust, memory is managed through a system of ownership with rules that are checked at compile time. To understand this, you must understand two parts of memory:
 * Stack
     * Stores values in a 'last in, first out' format
@@ -196,7 +315,18 @@ In Rust, memory is managed through a system of ownership with rules that are che
     * When putting data on the heap, you request a certain amount of space
     * The OS will find space available, and return an address for that space (this is called a pointer)
 
+### Rules
+1. Each value has a varaible that's called its owner
+2. There is only one owner at a time
+3. When the owner goes out of scope, the value disappears
+>💡 Rust will free resources by default, which can potentially cause issues if the programmer is not aware of this. For example, if you copy something (pointer to the original) then delete the original, both the copied string and the original string will be deleted.
 
+### Referencing
+Referencing variables goes hand-in-hand with memory management. It is important to properly reference variables to preserve ownership, prevent modification, and prevent race conditions. Here are some rules:
+
+`&` is used to create an immutable reference. This can be used on both mutable and immutable variables.
+`&mut (variable)` is used to create a mutable reference. This can only be used on mutable variables. You can only create 1 mutable reference inside of a function.
+>💡 Creating a reference is perfect when part of your code needs to access some data. You can use a reference that will not transfer ownership of the data, will not edit the original data, and it can be easily deallocated after use. 
 
 
 # Operators
@@ -478,6 +608,9 @@ for word in st1.split_whitespace(){
 ```
 * replace() - Used to replace text from one string with different text. Used like: `let st2 = st1.replace("A", "Another");`
 * clear() - IF MUTABLE, can delete values in a string. Used like: `st5.clear();`
+
+* clone() - Can be used to create an identical copy of a varaible. Used like: `str2 = str1.clone();`
+>💡 Also applies to arrays, vectors (NOT Tuple).
 
 
 ## Built-in Functions for Lists
