@@ -1,10 +1,14 @@
 This is my reference page for coding in Rust. I used this [YouTube video](https://www.youtube.com/watch?v=ygL_xcavzQ4) by Derek Banas and the official [Rust book](https://doc.rust-lang.org/book/title-page.html).
 
-Stopped at 1:34 on the video.
+Stopped at 1:47:42 on the video.
 
 
 
-# Using (Importing) Crate Libraries
+# Crate Libraries
+* Crates - Modules that produce a library or executable
+* Modules - Organize and handle privacy
+* Packages - Build, test, and share crates
+* Paths - A way of naming an item such as a struct, function[
 
 To import all public items under a specific library
 ```
@@ -25,6 +29,56 @@ rand = "0.8.5"
 ## crates.io
 Can go to [crate.io](https://crate.io) to find the correct version number to list in TOML file.
 
+## Splitting Code into Multiple Files
+1. Create a new folder in `src`
+2. Create a new rust file in the folder
+>💡 Packages can contain 0 or 1 library crates, can create as many binary crates. Would need to create a bin folder.
+3. To define a module:
+```
+mod pizza_order{
+    pub strcut Pizza{
+        pub dough: String,
+        pub cheese: String,
+        pub topping: String,
+    }
+    impl Pizza {
+        pub fn lunch(topping: &str) -> Pizza{
+            Pizza {
+                dough: String:from("regular dough"),
+                cheese: String:from("mozzarella"),
+                dough: String:from(topping),
+            }
+        } 
+    }
+    pub mod help_customer{
+        fn seat_at_table(){
+            println!("Customer seated at table");
+        }
+        pub fn take_order(){
+            seat_at_table();
+            let cust_pizza: super::Pizza =
+                super::Pizza::lunch("veggies");
+            serve_customer(cust_pizza);
+        }
+        fn serve_customer(cust_pizza: super::Pizza){
+            println!("The customer is served a regular pizza with {}", cust_pizza.topping);
+        }
+    }
+}
+# Need to provide a public function that allows other files to use the above functions
+pub fn order_food(){ 
+    crate::restauraunt::pizza_order::help_customer::take_order(); # crate (if both in src directory)::directory::module::submodule::function();
+}
+```
+>💡 We define public code with `pub`. All code is private by default
+
+To use the above code in another file like main.rs:
+```
+mod restauraunt; #this is the directory that was created
+
+use crate::restauraunt::order_food; #this references the specific function that is needed
+```
+>💡 Both of these lines are needed.
 
 
 # Data Types
@@ -714,3 +768,16 @@ io::stdin().read_line(&mut name)
 ```
 >💡`read_line` function recieves name, and the `&` symbol defines that it is a reference to the variable. This means that `read_line` can write to the varaiable. This should be used when working with mutable varaibles.
 <br>💡`read_line` returns something called "Result". This is an `enum` type, and can either return `Ok` or `Error`. 
+
+
+# Error Handling (Writing to Files Example)
+Rust does not have exceptions like other languages. There are two types of errors in Rust. 
+
+* Recoverable - Handled by `Result`
+* Unrecoverable - Handled by the `panic!` macro
+
+Example with creating a file in main():
+```
+let path = "lines.txt";
+
+```
