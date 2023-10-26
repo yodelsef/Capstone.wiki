@@ -135,6 +135,17 @@ println!("Is today the weekend : {}", today.is_weekend());
 ```
 >💡 Output: Is today the weekend : false
 
+
+### Result
+Result is a common enum type for error handling in Rust. Result has 2 variants: `Ok` and `Err`. Result is defined as follows:
+```
+enum Result<T, E> {
+    Ok(T),
+    Err(E), }
+```
+>💡 Where `T` represents the data type of the value returned and `E` represents the type of error.
+
+
 ## Integers (Unsigned)
 `Unsigned integers` - Integers that can be zero or positive. Defined as "u" followed by a number of bits such as 8, 16, 32, 64, 128 or just "size", which takes the bit number of your operating system (likely 64). 
 
@@ -770,14 +781,20 @@ io::stdin().read_line(&mut name)
 <br>💡`read_line` returns something called "Result". This is an `enum` type, and can either return `Ok` or `Error`. 
 
 
-# Error Handling (Writing to Files Example)
+# Error Handling (and working with files example)
 Rust does not have exceptions like other languages. There are two types of errors in Rust. 
 
 * Recoverable - Handled by `Result`
 * Unrecoverable - Handled by the `panic!` macro
 
+
 Example with creating a file in main():
 ```
 let path = "lines.txt";
-
+let output = File::create(path);
+let mut output = match output {
+    
+}
 ```
+>💡 This method of error handling applies to most other situations in Rust
+>💡 See info on [enum]() data type. Result is an enum type. It is the type for the `match` method
