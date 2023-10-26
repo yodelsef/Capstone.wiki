@@ -1,6 +1,6 @@
 This is my reference page for coding in Rust. I used this [YouTube video](https://www.youtube.com/watch?v=ygL_xcavzQ4) by Derek Banas and the official [Rust book](https://doc.rust-lang.org/book/title-page.html).
 
-Stopped at 1:47:42 on the video.
+Stopped at 1:58:10 on the video.
 
 
 
@@ -472,7 +472,36 @@ let can_vote = if my_age >= 18{
 
 
 # Loops/Conditionals
-### Loop Flow Control Statements
+## Iterators
+Iterators can help us cycle through values in arrays, vectors or maps.
+
+```
+let mut arr_it = [1, 2, 3, 4];
+for val in arr_it.iter(){
+    println!("{}", val);
+}
+```
+>💡 The iterator will borrow each value without taking the actual collection from memory. The downside is that you cannot change values in this example. 
+
+```
+arr_it.into_iter()
+```
+>💡 This will transfer ownership of the collection, so the original one cannot be referenced again.
+
+```
+arr_it.mut_iter()
+```
+>💡 Will create a mutable reference to each value that will not transfer ownership and will allow you to edit the value. 
+
+### Creating Iterators
+
+```
+let mut iter1 = arr_it.iter();
+println!("Value: {:?}", iter1.next)
+```
+>💡 `iter1.next` will call the next value.
+
+## Loop Flow Control Statements
 * `break` - Exits the loop prematurely.
 * `continue` - Skips the rest of the current iteration.
 * `return` - Exits both the loop and the surrounding function.
@@ -787,14 +816,55 @@ Rust does not have exceptions like other languages. There are two types of error
 * Recoverable - Handled by `Result`
 * Unrecoverable - Handled by the `panic!` macro
 
-
+## Utilizing match() and Result
 Example with creating a file in main():
 ```
 let path = "lines.txt";
 let output = File::create(path);
 let mut output = match output {
-    
-}
+    Ok(file) => file,
+    Err(error) => {
+        panic!("Problem creating file : {:?}", error);
+    }
+};
 ```
 >💡 This method of error handling applies to most other situations in Rust
->💡 See info on [enum]() data type. Result is an enum type. It is the type for the `match` method
+>💡 See info on [Result](https://github.com/JoeyTaubert/Capstone/wiki/Reference-%E2%80%90-Rust-Coding#result) enum type. Result is an enum type. It is the type for the `match` method
+>💡 `{:?}` catches the specific error that is thrown. The `panic!()` macro will terminate the program and write the message to the screen. 
+
+## Expect
+Another method of handling errors is with the expect() method. 
+```
+write!(output, "Just some\nRandom words").expect("Failed to write to file")
+```
+>💡 If the `write!()` macro results in `None` or `Err` (depending on Option or Result types), triggers a panic and the message specified will be displayed. 
+
+## Unwrap
+`unwrap()` will attempt to grab the value inside an Option or Result type, and if the value is None or Err then a panic is thrown. Unwrap will give us the content from the failed operation, rather than a result. 
+```
+let input = File::open(path).unwrap();
+```
+>💡 `unwrap()` also ignores the result and will just give us the output that we want to recieve. 
+
+```
+let buffered = BufReader::new(input);
+for line in buffered.lines() {
+    println!("{}", line.unwrap());
+}
+```
+>💡 Unwrap is a quick way of error handling, and I will likely only use it in testing. 
+
+## Catching Specific Errors
+```
+let output2 = File::create("rand.txt");
+let output2 = match output2 {
+    Ok(file) => file,
+    Err(error) => match error.kind(){
+        ErrorKind::NotFound => match File::create("rand.txt"){
+            Ok(fc) => fc,
+            Err(e) => panic!("Can't create file: {:?}", error),
+        },
+        _other_error => panic!("Problem opening file: {:?}", error),
+    },
+};
+```
