@@ -461,7 +461,7 @@ use std::thread;
 use std::time::Duration;
 ```
 
-Problem with parallel programming example (and creating threads):
+Example (and creating threads):
 ```
 thread::spawn(|| {
     for i in 1..25 {
@@ -479,9 +479,85 @@ for i in 1..20 {
 
 Quick fix:
 ```
+let thread1 = thread::spawn(|| {
+    for i in 1..25 {
+        println!("Spawned thread: {}", i);
+        thread::sleep(Duration::from_millis(1))
+    }
+});
 
+for i in 1..20 {
+    println!("Main thread: {}", i);
+    thread::sleep(Duration::from_millis(1))
+}
 
+thread1.join().unwrap();
 ```
+>💡 `join()` ensures that both threads will complete. `unwrap()` handles the result.
+
+Example with simple bank transfers of what NOT to do:
+```
+pub struct Bank {
+    balance: f32
+}
+fn withdraw(the_bank: &mut Bank, amt: f32){
+    the_bank.balance -= amt;
+}
+let mut bank = Bank(balance: 100.0);
+withdraw(&mut bank, 5.00);
+println!("Balance: {}", bank.balance);
+fn customer(the_bank: &mut Bank){
+    withdraw(the_bank, 5.00);
+}
+thread::spawn(|| {
+    customer(&mut bank)
+}).join().unwrap();
+```
+>💡 The issue here is that the closure may outlive the current function. In a situation where the thread can outlive the main function that has the bank, this will cause lots of issues. 
+
+The fix is a smart pointer. It will allow multiple owners and will block access when the different elements are needed. We are specifically looking for a reference smart pointer. 
+
+Import:
+```
+use std::rc::Rc;
+use std::cell::RefCell;
+use std::sync::{Arc, Mutex};
+```
+>💡 Mutex will block threads that are waiting for lock to be available. It ensures only one thread will access some data at any given time. Arc will provide shared ownership over a value.
+
+To implement:
+```
+pub struct Bank {
+    balance: f32
+}
+fn withdraw(the_bank: &Arc<Mutex<Bank>>, amt: f32){
+    let mut bank_ref = the_bank.lock().unwrap();
+    if bank_ref.balance < 5.00 {
+        println!("Current Balance: {} Withdraw a smaller amount", bank_ref.balance);
+    } else {
+        bank_ref.balance -= amt;
+        println!("Customer withdrew {} Current Balance {}", amt, bank_ref.balance);
+    }
+}
+fn customer(the_bank: &Arc<Mutex<Bank>>){
+    withdraw(&the_bank, 5.00)
+}
+let bank: Arc<Mutex<Bank>> = Arc::new(Mutex::new(Bank {balance: 20.00}));
+let handles = (0..10).map(|_| {
+    let bank_ref = bank.clone();
+    thread::spawn(|| {
+        customer(bank_ref)
+    })
+});
+for handle in handles {
+    handle.join().unwrap();
+}
+println!("Total {}", bank.lock().unwrap().balance);
+```
+>💡 This is the proper way to conduct concurrent programming
+
+
+
 
 
 
