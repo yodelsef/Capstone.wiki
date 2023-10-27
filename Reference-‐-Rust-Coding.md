@@ -393,6 +393,97 @@ Referencing variables goes hand-in-hand with memory management. It is important 
 `&mut (variable)` is used to create a mutable reference. This can only be used on mutable variables. You can only create 1 mutable reference inside of a function.
 >💡 Creating a reference is perfect when part of your code needs to access some data. You can use a reference that will not transfer ownership of the data, will not edit the original data, and it can be easily deallocated after use. 
 
+### Smart Pointers
+A pointer is an address to a location in memory. Used anytime we use `&` (reference operator) to reference a varaible in memory, rather than taking out of memory.
+
+Strings and vectors are also smart pointers because they own the data and they have functions for manipulating that data. Smart pointers provide functionality beyond just referencing a point in memory. 
+
+Smart pointers can also be used to track the ownership of data.
+
+**BOX** - Stores data on the heap instead of the stack. Normally used when you have a large amount of data stored on the heap, and you need to pass pointers to it on the stack. 
+```
+let b_int1 = Box::new(10);
+println!("b_int1 = {}", b_int1); #Prints "b_int = 10"
+```
+Example of creating a tree data structure:
+```
+struct TreeNode<T> {
+    pub left: TreeNode<T>, 
+    pub right: TreeNode<T>, 
+    pub key: T,
+}
+```
+>💡 This will create a lot of errors, as Rust does not like Null values.
+
+To fix this with Box, make the following edits:
+```
+struct TreeNode<T> {
+    pub left: Option<Box<TreeNode<T>>>, 
+    pub right: Option<Box<TreeNode<T>>>, 
+    pub key: T,
+}
+```
+To further extend the example:
+```
+struct TreeNode<T> {
+    pub left: Option<Box<TreeNode<T>>>, 
+    pub right: Option<Box<TreeNode<T>>>, 
+    pub key: T,
+}
+impl<T> TreeNode<T> {
+    pub fn new(key: T) -> Self {
+        TreeNode { left: None, right: None, key, 
+        }
+    }
+    pub fn left(mut self, node: TreeNode<T>) -> Self{
+        self.left = Some(Box::new(node));
+        self    
+    }
+    pub fn right(mut self, node: TreeNode<T>) -> Self{
+        self.right= Some(Box::new(node));
+        self    
+    }
+}
+# Create the root note and assign left and right 
+let node1 = TreeNode::new(1)
+.left(TreeNode::new(2))
+.right(TreeNode::new(3));
+```
+
+### Concurrency
+Concurrent programming invovles executing different blocks of code independently. This is different than parallel programming, which has some issues:
+1. Thread accessing data in the wrong order
+2. Threads are blocked from executing (for example it needs access to something a different thread is using)
+
+Concurrent programming in Rust handles these issues for us. To use:
+```
+use std::thread;
+use std::time::Duration;
+```
+
+Problem with parallel programming example (and creating threads):
+```
+thread::spawn(|| {
+    for i in 1..25 {
+        println!("Spawned thread: {}", i);
+        thread::sleep(Duration::from_millis(1))
+    }
+});
+
+for i in 1..20 {
+    println!("Main thread: {}", i);
+    thread::sleep(Duration::from_millis(1))
+}
+```
+>💡 In this example, we are having two print statements printing at the same time. However, the spawned thread stops printing at 20 instead of 25.
+
+Quick fix:
+```
+
+
+```
+
+
 
 # Operators
 ## Basic Operators
@@ -668,6 +759,12 @@ Similar to a vector in that it can grow/shrink dynamically. Is best in use cases
 LinkedLists can also only store data of one type.
 
 
+
+
+
+
+
+
 # Built-In Functions/Macros
 ## println
 Prints text to the screen. Here is an example:
@@ -723,12 +820,20 @@ for char in st8.bytes(){
 
 
 
+
+
+
 # Utilizing Crates/Modules
 ## Random Number Example w/ Range
 ```
 let random_num = rand::thread_rnd().gen_range(1..101);
 ```
 >💡 The `gen_range()` above is the same as this: `gen_range(1..=100)`. 
+
+
+
+
+
 
 
 # User-Defined Functions
@@ -798,6 +903,53 @@ fn main() {
 }
 ```
 
+## Closures
+Closures are functions that have no name. Usually stored in a variable. Used to pass a function into another function. 
+
+Syntax to define:
+```
+let var_name = |parameters| -> return_type {
+    BODY
+}
+```
+
+Examples:
+```
+let can_vote = |age: i32| {
+    age >= 18
+};
+println!("Can vote: {}", can_vote(8)); # returns: Can vote: false
+```
+
+Closures can access variables outside of its body.
+```
+let mut samp1 = 5;
+let print_var = || println!("samp1 = {}", samp1);
+print_var();
+```
+
+You can also change values if you mark a closure as mutable.
+```
+samp1 = 10
+let mut change_var = || samp1 += 1;
+change_var();
+println!("samp1 = {}", samp1);
+```
+
+To pass a closure into a function:
+```
+fn use_func<T>(a: i32, b: i32, func: T) -> i32 where T: Fn(i32, i32) -> i32 {
+    func(a, b)
+}
+let sum = |a, b| a+b;
+let prod = |a, b| a*b;
+println!("5 + 4 = {}", use_func(5, 4, sum));
+println!("5 * 4 = {}", use_func(5, 4, prod));
+```
+
+
+
+
 
 
 # Recieving User Input
@@ -808,6 +960,13 @@ io::stdin().read_line(&mut name)
 ```
 >💡`read_line` function recieves name, and the `&` symbol defines that it is a reference to the variable. This means that `read_line` can write to the varaiable. This should be used when working with mutable varaibles.
 <br>💡`read_line` returns something called "Result". This is an `enum` type, and can either return `Ok` or `Error`. 
+
+
+
+
+
+
+
 
 
 # Error Handling (and working with files example)
