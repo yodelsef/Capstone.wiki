@@ -1,5 +1,13 @@
 Development details on the packet capture program. 
 
+# The Logic
+At a high level, this is what the packet capture will do:
+1. Recieve desired network interface from the user
+2. Start a capture on that network interface
+3. Parse captures for essential information
+4. Pass all essential information into a custom data type
+5. Store this data so it can be analyzed
+
 # libpcap
 I had a couple of options for how I would take a packet capture. 
 
