@@ -70,4 +70,4 @@ I can fix this by creating a new match statement for the `IpNextHeaderProtocols`
 ![image](https://github.com/JoeyTaubert/Capstone/assets/71150744/ad7a6c7e-79c9-47cf-bd78-ed1aafe9a1ca)
 >💡 Example of ICMPv6 getting caught
 
-I can do further analysis for protocols like HTTP, HTTPS, QUIC, TLS1.2, DNS, SSDP, NTP, etc., but that is not necessary. At this point, I do not need this because these are all protocols that run on top of TCP/UDP.
+I can do further analysis for protocols like HTTP, HTTPS/TLS, QUIC, DNS, SSDP, NTP, etc., but that is not necessary. At this point, I do not need this because these are all protocols that run on top of TCP/UDP.
