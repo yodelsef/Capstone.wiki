@@ -58,8 +58,16 @@ From the inside out, this code:
 2. Stores it into an `Ipv4Addr` type (because the `get_source()` function is exclusive to `Ipv4Addr`)
 3. Constructs an `IpAddr` type from the `Ipv4Addr` type
 
-While this deals with the variation of IPv4 vs. IPv6, I also need to deal with the options for the next layer protocol. While this is usually a layer 4 protocol such as TCP, UDP, QUIC, etc, it can also be other protocols like ICMP. See the below error in my output:
+While this deals with the variation of IPv4 vs. IPv6, I also need to deal with the options for the next layer protocol. While this is usually a layer 4 protocol such as TCP, UDP, ICMP, etc. See the below error in my output:
 
 ![image](https://github.com/JoeyTaubert/Capstone/assets/71150744/4e9fdf94-0589-43ec-8297-668864490c46)
 
+I can fix this by creating a new match statement for the `IpNextHeaderProtocols` value. I will match this on `IpNextHeaderProtocols::TCP`, `IpNextHeaderProtocols::UDP` , and `IpNextHeaderProtocols::ICMP` (also ICMPv6). 
 
+![image](https://github.com/JoeyTaubert/Capstone/assets/71150744/6444cc63-a8d1-4bc4-8d9f-793566da3990)
+>💡 Example of ARP getting caught
+
+![image](https://github.com/JoeyTaubert/Capstone/assets/71150744/ad7a6c7e-79c9-47cf-bd78-ed1aafe9a1ca)
+>💡 Example of ICMPv6 getting caught
+
+I can do further analysis for protocols like HTTP, HTTPS, QUIC, TLS1.2, DNS, SSDP, NTP, etc., but that is not necessary. At this point, I do not need this because these are all protocols that run on top of TCP/UDP.
