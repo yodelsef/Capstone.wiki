@@ -6,6 +6,7 @@ At a high level, this is what the program will do:
 2. Compute key metrics on the data
 3. Store these metrics
 4. Discard original packet capture data
+5. Convert metrics into baselines
 
 Some data that should be generated at this point is:
 1. Total amount of data recieved in `x` amount of time
