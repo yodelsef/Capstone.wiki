@@ -8,6 +8,7 @@
 * [Setup](https://github.com/JoeyTaubert/Capstone/wiki/Dev-%E2%80%90-Setup)
 * [GUI](https://github.com/JoeyTaubert/Capstone/wiki/Dev-%E2%80%90-GUI)
 * [Packet Capture & Parsing](https://github.com/JoeyTaubert/Capstone/wiki/Dev-%E2%80%90-Packet-Capture-and-Parsing)
+* [Baselining](https://github.com/JoeyTaubert/Capstone/wiki/Dev-%E2%80%90-Baselining)
 
 # Other
 * [Potential Topic List](https://github.com/JoeyTaubert/Capstone/wiki/Potential-Topic-List) (To be removed)
