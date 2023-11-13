@@ -1,4 +1,4 @@
-Network Forecasting is the prediction of future network traffic through the use of Machine Learning. 
+The Network Forecasting project focuses on the prediction of network traffic via Artificial Intelligence. This project will specifically employ Machine Learning techniques, such as Deep Learning, to analyze historial network traffic data and make accurate predictions on future network traffic.
 
 [Link to code](https://github.com/JoeyTaubert/Capstone)
 
