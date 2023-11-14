@@ -28,14 +28,14 @@ When this weighted sum is computed, it can come out to a wide range of numbers. 
 The final addition to this calculation is the addition of a **bias**. As an analogy, I like to think back to chemistry class. Chemical reactions require a certain threshold of energy called the activation energy. The addition of the bias serves a similar function as the activation energy of a reaction. It ensures that the value of a neuron must exceed the bias before it is considered "activated".
 >💡 Note that it is important to multiply the weights and add the bias BEFORE using the Signoid function.
 
-This may sound like a lot of math (and it is), but we can simplify this with some basic linear algebra technique. This includes using matricies and vectors. Without the simplifications, this is what the computation would look like:
+This may sound like a lot of math (and it is), but we can simplify this with some basic linear algebra technique. This includes using matricies and vectors. Without the simplifications, this is what the computation starts off looking like:
 
 <pre>
 a<sub>0</sub><sup>(1)</sup> = σ(w<sub>0,0</sub> a<sub>0</sub><sup>(0)</sup> + w<sub>0,1</sub> a<sub>1</sub><sup>(0)</sup> + ... + w<sub>0,n</sub> a<sub>n</sub><sup>(0)</sup> + b<sub>0</sub>)
 </pre>
 >💡 Where **a** is for activation values, **w** is for weights, and **b** is for biases. σ represents the Sigmoid function.
 
-This is the notationally compact version:
+This is the mathematical representation of all of the calculations:
 
 <pre>
     w<sub>0,0</sub> w<sub>0,1</sub> ... w<sub>0,n</sub>    a<sub>0</sub><sup>(0)</sup>       b<sub>0</sub>
