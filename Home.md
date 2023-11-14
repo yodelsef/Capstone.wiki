@@ -7,7 +7,6 @@ Another core part of my project focuses on continuous network baselining of both
 # Notes/Reference Pages
 >💡 Pages containing notes that I will need as a reference throughout the project
 * [Rust Coding](https://github.com/JoeyTaubert/Capstone/wiki/Reference-%E2%80%90-Rust-Coding)
-* []()
 
 # Development Pages
 >💡 Documentation on the different milestones of the project
@@ -19,6 +18,6 @@ Another core part of my project focuses on continuous network baselining of both
 
 # Other
 >💡 References and Canvas assignments
+* [References](https://github.com/JoeyTaubert/Capstone/wiki/References)
 * [Potential Topic List](https://github.com/JoeyTaubert/Capstone/wiki/Potential-Topic-List) (To be removed)
 * [Topic Decomposition](https://github.com/JoeyTaubert/Capstone/wiki/Topic-Decomposition) (To be removed)
-* [References](https://github.com/JoeyTaubert/Capstone/wiki/References)
