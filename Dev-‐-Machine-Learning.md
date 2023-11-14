@@ -1,8 +1,6 @@
 # Deep Machine Learning Explained
 Deep Learning is a subset of Machine Learning that utilize deep neural networks to, in this case, perform predictive analysis. Deep learning, at its core, is just math. There are specific modern variants of neural networks that are good for specific purposes, but I will first explain a basic neural network (multilayer perceptron).
 
-References: 3Blue1Brown YouTube Videos: [But what is a neural network?](https://www.youtube.com/watch?v=aircAruvnKk) and [Gradient descent, how neural networks learn](https://www.youtube.com/watch?v=IHZwWFHWa-w)
-
 A neural network is essentially a bunch of neurons that are connected in a mesh fashion. That is, a single neuron in one layer is connected to every neuron in the previous layer and every neuron in the next layer. A **neuron** is just a thing that holds a number. It can also be thought of as a function that takes in all of the outputs from the previous neurons and outputs one value. The inital value of an input neuron is its **activation**. 
 
 A neural network consists of three types of layers:
@@ -76,7 +74,7 @@ Picture a curve with muliple dips and peaks, where some dips are lower than othe
 While it is very difficult to find the global minimum of C(w), it is much easier to find a local minimum. We determine the current slope of the line, and move in the negative direction. As we approach the local minimum, the slope approaches 0. This is the basic idea of gradient decent.
 
 This gets much more complicated as we work in more inputs. For example, with two inputs, we get a graph C(x,y). Graphed, this looks like a flat surface with many dips and peaks in it. As the inputs increase, the dimensions of the gradient increase. These become much harder to visualize, so we rely on mathematics to calculate this by computing the slope (∇C) and then taking a small step in the negative (-∇C) direction. 
->💡 ∇ is the nabla character, which represents the differential operator for gradients. This is a multivariable calculus concept that I barely am grasping. I am sure I did not explain it perfectly, and it may benefit to watch the second video listed in the references at the top.
+>💡 ∇ is the nabla character, which represents the differential operator for gradients. This is a multivariable calculus concept that I barely am grasping. I am sure I did not explain it perfectly, and it may benefit to watch the second video listed in the references at the bottom.
 
 ## The Math
 We can visualize the math by starting with a vector of all of the weights and bias computations into one large column vector, W. We then have a second vector of the negative gradient of the cost function for each weight, -∇C(W). We can take each value from the cost vector and add it to the weight vector to make our adjustment. For example, we take the first item from the cost vector and add it to the first item in the weight vector. Then we take the second item from the cost vector and add it to the second item in the weight vector, and so on. 
@@ -84,3 +82,6 @@ We can visualize the math by starting with a vector of all of the weights and bi
 
 
 # Back Propagation
+
+
+References: 3Blue1Brown YouTube Videos: [But what is a neural network?](https://www.youtube.com/watch?v=aircAruvnKk), [Gradient descent, how neural networks learn](https://www.youtube.com/watch?v=IHZwWFHWa-w) and [What is backpropagation really doing?](https://www.youtube.com/watch?v=Ilg3gGewQ5U).
