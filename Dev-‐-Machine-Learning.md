@@ -3,7 +3,7 @@ Deep Learning is a subset of Machine Learning that utilize deep neural networks 
 
 References: 3Blue1Brown YouTube Videos: [But what is a neural network?](https://www.youtube.com/watch?v=aircAruvnKk) and [Gradient descent, how neural networks learn](https://www.youtube.com/watch?v=IHZwWFHWa-w)
 
-A neural network is essentially a bunch of neurons that are connected in a mesh fashion. That is, a single neuron in one layer is connected to every neuron in the previous layer and every neuron in the next layer. A **neuron** is just a thing that holds a number. The inital value of an input neuron is its **activation**. 
+A neural network is essentially a bunch of neurons that are connected in a mesh fashion. That is, a single neuron in one layer is connected to every neuron in the previous layer and every neuron in the next layer. A **neuron** is just a thing that holds a number. It can also be thought of as a function that takes in all of the outputs from the previous neurons and outputs one value. The inital value of an input neuron is its **activation**. 
 
 A neural network consists of three types of layers:
 * Input Layer
@@ -35,18 +35,52 @@ This may sound like a lot of math (and it is), but we can simplify this with som
 <pre>
 a<sub>0</sub><sup>(1)</sup> = σ(w<sub>0,0</sub> a<sub>0</sub><sup>(0)</sup> + w<sub>0,1</sub> a<sub>1</sub><sup>(0)</sup> + ... + w<sub>0,n</sub> a<sub>n</sub><sup>(0)</sup> + b<sub>0</sub>)
 </pre>
->💡 Where 
+>💡 Where **a** is for activation values, **w** is for weights, and **b** is for biases. σ represents the Sigmoid function.
 
 This is the notationally compact version:
 
 <pre>
-
     w<sub>0,0</sub> w<sub>0,1</sub> ... w<sub>0,n</sub>    a<sub>0</sub><sup>(0)</sup>       b<sub>0</sub>
 σ([ w<sub>1,0</sub> w<sub>1,1</sub> ... w<sub>1,n</sub> ][ a<sub>1</sub><sup>(0)</sup> ] + [ b<sub>0</sub> ])
     ... ... ... ...     ...        ...
     w<sub>k,0</sub> w<sub>k,1</sub> ... w<sub>k,n</sub>    a<sub>n</sub><sup>(0)</sup>       b<sub>n</sub>
-
 </pre>
 
->💡 Organize the weights into a matrix, where each row of the matrix corresponds to the connections between one layer and a particular neuron in the next layer. Then, organize all the activations into one vector. Then, we can add a vector of the biases, one for each row of weights. Then, the result is fed into the Sigmoid function.
+>💡 Organize the weights into a matrix, where each row of the matrix corresponds to the connections between one layer and a particular neuron in the next layer. Then, organize all the activations into one vector. Then, we can add a vector of the biases, one for each row of weights. Then, the result is fed into the Sigmoid function. 
 
+The wrapped Sigmoid function is individually applied to the resulting vector, as shown:
+<pre>
+     x         σ(x)
+σ( [ y ] ) = [ σ(y) ]
+     z         σ(z)
+</pre>
+
+The simplified statement is:
+<pre>
+a<sup>(1)</sup> = σ(Wa<sup>(0)</sup> + b)
+</pre>
+>💡 Where "W" is the weight matrix, "a<sup>(0)</sup> is the activations vector, "b" is the vector of biases, and "a<sup>(1)</sup>" is the activation value of the next neuron. 
+
+# How The Neural Networks Learn
+Neural networks are designed to utilize a process called **gradient decent** to adjust weights so that the next computation will be more accurate. 
+
+You must start by providing the model labeled data to train on. Then, you show the model a set of unlabeled data to test the accuracy of the results. 
+
+The **cost** value is a numeric value of how far off the computed output neurons were from the correct values of output neurons (usually all 0.00 except for the correct neuron, which would be 1.00). To get this, you add the squares of the differences between each of the computed output activations and the correct values. Then, you add all of these together to get the cost. For example, the computation for one neuron could be <code>(0.41 - 0.00)<sup>2</sup></code>. 
+>💡 This is the computed activation minus the correct activation, squared. This is computed for each neuron and then added together. Therefore, a high cost means that the network is innacurate, and a low cost means that the network is very accurate.
+
+The cost is a good start, but we also need to tell the network how to adjust its weights properly. This is where gradient decent comes into play.
+
+Picture a curve with muliple dips and peaks, where some dips are lower than others and the edges of the curve shoot to positive infinity. This line is C(w). The weight (w) is a single point on the curve, which is initially randomized. It so happens that the lowest point on C(w) is the most ideal weight value.
+
+While it is very difficult to find the global minimum of C(w), it is much easier to find a local minimum. We determine the current slope of the line, and move in the negative direction. As we approach the local minimum, the slope approaches 0. This is the basic idea of gradient decent.
+
+This gets much more complicated as we work in more inputs. For example, with two inputs, we get a graph C(x,y). Graphed, this looks like a flat surface with many dips and peaks in it. As the inputs increase, the dimensions of the gradient increase. These become much harder to visualize, so we rely on mathematics to calculate this by computing the slope (∇C) and then taking a small step in the negative (-∇C) direction. 
+>💡 ∇ is the nabla character, which represents the differential operator for gradients. This is a multivariable calculus concept that I barely am grasping. I am sure I did not explain it perfectly, and it may benefit to watch the second video listed in the references at the top.
+
+## The Math
+We can visualize the math by starting with a vector of all of the weights and bias computations into one large column vector, W. We then have a second vector of the negative gradient of the cost function for each weight, -∇C(W). We can take each value from the cost vector and add it to the weight vector to make our adjustment. For example, we take the first item from the cost vector and add it to the first item in the weight vector. Then we take the second item from the cost vector and add it to the second item in the weight vector, and so on. 
+
+
+
+# Back Propagation
