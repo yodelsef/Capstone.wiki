@@ -61,7 +61,7 @@ a<sup>(1)</sup> = σ(Wa<sup>(0)</sup> + b)
 </pre>
 >💡 Where "W" is the weight matrix, "a<sup>(0)</sup> is the activations vector, "b" is the vector of biases, and "a<sup>(1)</sup>" is the activation value of the next neuron. 
 
-# How The Neural Networks Learn
+# How Neural Networks Learn
 Neural networks are designed to utilize a process called **gradient decent** to adjust weights so that the next computation will be more accurate. 
 
 You must start by providing the model labeled data to train on. Then, you show the model a set of unlabeled data to test the accuracy of the results. 
