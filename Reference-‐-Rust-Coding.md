@@ -1,4 +1,4 @@
-This is my reference page for coding in Rust. I used this [YouTube video](https://www.youtube.com/watch?v=ygL_xcavzQ4) by Derek Banas and the official [Rust book](https://doc.rust-lang.org/book/title-page.html).
+This is my reference page for coding in Rust. I used this [YouTube video](https://www.youtube.com/watch?v=ygL_xcavzQ4) by Derek Banas and the official [Rust book](https://doc.rust-lang.org/book/title-page.html). Also used videos by Code to the Moon on YouTube.
 
 Stopped at 1:58:10 on the video.
 
@@ -380,13 +380,18 @@ In Rust, memory is managed through a system of ownership with rules that are che
     * When putting data on the heap, you request a certain amount of space
     * The OS will find space available, and return an address for that space (this is called a pointer)
 
+What is especially important to note when it comes to ownership is that, when a variable is passed to a function, the ownership of the memory holding the variable is transferred to the function. 
+
+Alongside these ownership rules, we also have a concept called borrowing. 
+
+
 ### Rules
 1. Each value has a varaible that's called its owner
 2. There is only one owner at a time
 3. When the owner goes out of scope, the value disappears
 >💡 Rust will free resources by default, which can potentially cause issues if the programmer is not aware of this. For example, if you copy something (pointer to the original) then delete the original, both the copied string and the original string will be deleted.
 
-### Referencing
+### Borrowing/Referencing
 Referencing variables goes hand-in-hand with memory management. It is important to properly reference variables to preserve ownership, prevent modification, and prevent race conditions. Here are some rules:
 
 `&` is used to create an immutable reference. This can be used on both mutable and immutable variables.
@@ -400,7 +405,13 @@ Strings and vectors are also smart pointers because they own the data and they h
 
 Smart pointers can also be used to track the ownership of data.
 
-**BOX** - Stores data on the heap instead of the stack. Normally used when you have a large amount of data stored on the heap, and you need to pass pointers to it on the stack. 
+**Box<T>**
+
+Use cases: 
+* When we have a variable with a trait type that can't be computed at compile time
+* Recursive data types. (Struct where one of the fields of that struct is the struct that it is enclosed in)
+
+Stores data on the heap instead of the stack. Normally used when you have a large amount of data stored on the heap, and you need to pass pointers to it on the stack. 
 ```
 let b_int1 = Box::new(10);
 println!("b_int1 = {}", b_int1); #Prints "b_int = 10"
@@ -449,6 +460,33 @@ let node1 = TreeNode::new(1)
 .left(TreeNode::new(2))
 .right(TreeNode::new(3));
 ```
+
+**Rc<T>** 
+
+Use case:
+* Keep memory alive until the last reference to that memory is out of scope (basically allows multiple owners to the same memory)
+
+Stands for reference counting. Counts the number of references to that memory, and will keep that memory alive until the last reference goes out of scope. 
+
+It is especially useful to use `Rc::clone(&some_var)`, as this does not make a copy of the memory (unlike typical `clone()`). It prevents any function from taking ownership of the memory. 
+
+Can use `Rc::strong_count(&some_var)` to get a count on how many references to a certain variable. 
+
+**Arc<T>**
+
+Use cases:
+* Same use cases as `Rc<T>` but has additional overhead
+* Implements the `Send` trait to send data to another thread
+
+Stands for Atomic Reference Counting. Uses Atomic data types, the compiler knows how to order these types so that the program is thread safe. Does not use locks. 
+
+**RefCell<T>**
+Use cases:
+* Used on data structures that may need to internally mutate their data, but appear immutable externally. An example could be an immutable struct or enum with a field that may need to be mutable.
+* 
+
+The RefCell<T> smart pointer allows us to get around traditional Rust borrowing rules so that we can change the data within an immutable data structure. It also helps us to create circular references. When combined with `Rc<T>`, we can create a graph or tree with nodes that reference each other (although I am not too sure on how this works or if there is a better way to do this).
+
 
 ### Concurrency
 Concurrent programming invovles executing different blocks of code independently. This is different than parallel programming, which has some issues:
