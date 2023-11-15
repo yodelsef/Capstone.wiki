@@ -7,7 +7,7 @@ Another core part of my project focuses on continuous network baselining of both
 # Notes/Reference Pages
 >💡 Pages containing notes that I will need as a reference throughout the project
 * [Rust Coding](https://github.com/JoeyTaubert/Capstone/wiki/Reference-%E2%80%90-Rust-Coding)
-* [Machine Learning](https://github.com/JoeyTaubert/Capstone/wiki/Dev-%E2%80%90-Machine-Learning)
+* [Machine Learning](https://github.com/JoeyTaubert/Capstone/wiki/Reference-%E2%80%90-Machine-Learning)
 
 # Development Pages
 >💡 Documentation on the different milestones of the project
