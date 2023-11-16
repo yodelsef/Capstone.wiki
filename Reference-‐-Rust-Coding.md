@@ -480,6 +480,8 @@ Use cases:
 
 Stands for Atomic Reference Counting. Uses Atomic data types, the compiler knows how to order these types so that the program is thread safe. Does not use locks. 
 
+**Cell<T>**
+
 **RefCell<T>**
 Use cases:
 * Used on data structures that may need to internally mutate their data, but appear immutable externally. An example could be an immutable struct or enum with a field that may need to be mutable.
@@ -487,6 +489,9 @@ Use cases:
 
 The RefCell<T> smart pointer allows us to get around traditional Rust borrowing rules so that we can change the data within an immutable data structure. It also helps us to create circular references. When combined with `Rc<T>`, we can create a graph or tree with nodes that reference each other (although I am not too sure on how this works or if there is a better way to do this).
 
+**RwLock<T>**
+
+**Mutex**
 
 ### Concurrency
 Concurrent programming invovles executing different blocks of code independently. This is different than parallel programming, which has some issues:
