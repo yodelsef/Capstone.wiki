@@ -1,7 +1,5 @@
 This is my reference page for coding in Rust. I used this [YouTube video](https://www.youtube.com/watch?v=ygL_xcavzQ4) by Derek Banas and the official [Rust book](https://doc.rust-lang.org/book/title-page.html). Also used videos by Code to the Moon on YouTube.
 
-Stopped at 1:58:10 on the video.
-
 
 
 # Crate Libraries
