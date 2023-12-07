@@ -79,7 +79,33 @@ This gets much more complicated as we work in more inputs. For example, with two
 ## The Math
 We can visualize the math by starting with a vector of all of the weights and bias computations into one large column vector, W. We then have a second vector of the negative gradient of the cost function for each weight, -∇C(W). We can take each value from the cost vector and add it to the weight vector to make our adjustment. For example, we take the first item from the cost vector and add it to the first item in the weight vector. Then we take the second item from the cost vector and add it to the second item in the weight vector, and so on. 
 
+# Supervised vs. Unsupervised
+## Supervised
+(From Chat GPT)
 
+Supervised learning involves training a neural network on a labeled dataset. This means that each input in the training set is paired with the correct output. 
+
+The network learns to map inputs to outputs based on these examples, typically used for classification and regression tasks.
+
+Strengths:
+* Accuracy - Tend to be highly accurate, especially with large, well-labeled datasets.
+* Predictability - Provide predictable outputs for known data types.
+* Feedback Loop - Direct feedback helps in fine-tuning the model’s performance.
+
+When it comes to my project, supervised learning would be the best choice in most areas. This is because well-labeled datasets could allow for accurate trend prediction. For example, if a certain input of network traffic is labeled with a certain trend, the network can learn to pick up on this trend. 
+
+## Unsupervised
+
+Unsupervised learning involves training a neural network on data without any labels. The goal is often to learn the underlying structure or distribution in the data. 
+
+Common tasks include clustering, dimensionality reduction, and feature learning.
+
+Strengths:
+* No Need for Labeled Data - Can work with unlabeled data, which is more abundant and easier to acquire.
+* Discovery of Hidden Patterns - Can discover unknown patterns or relationships in the data.
+* Flexibility - More flexible in handling different types of data and relationships.
+
+I think that unsupervised models could be good at detecting anomalies in traffic. This is because, given some network data as input, the model could pick up on patterns that are not apparent, such as patterns of malicious or anomalous activity. 
 
 # Back Propagation
 
