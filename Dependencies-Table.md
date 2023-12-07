@@ -6,5 +6,5 @@
 |  Project Management  |  GitHub   |   Code Management/Documentation   |  Medium-High |
 |  GUI Framework  |  Iced (TBD)  |  UI  |  High  |
 |  Database | Flat Storage (TBD) |  Data Storage  | High  |
-| Machine Learning Model |  Long Short-Term Memory (LSTM) | Network Trend Prediction | Very High |
+| Machine Learning Model |  Multiple (Supervised AND Unsupervised) | Network Trend Prediction | Very High |
 | Time | My Own Planning | Timely Project Completion | Very High |
