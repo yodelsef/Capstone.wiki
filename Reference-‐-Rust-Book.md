@@ -185,6 +185,108 @@ if let Some(3) = some_value {
 ```
 >💡 Basically, we are asking if `some_value` is equal to `Some(3)`. This is adventageous because we do not have to write out every possible pattern in a `match` statement.
 
-# Module Structure
+# Module Structure (Managing Growing Projects)
+We can use packages, crates, and modules to organize our code. This allows us to store our code in multiple files, so that not all of our code needs to be publicly visible.
 
+For example, we would not want to expose our entire authentication logic. We would only want to expose a module for the user to log in. 
 
+`cargo new` creates a new package. A package stores crates:
+* Binary crate - Code that can be executed
+* Libarary crate - Code that can be used by other programs
+
+Crates contain modules. Modules allow you to organize your program to control privacy rules. 
+
+Rust also has workspaces that should be used for very large projects so that we can store inter-related projects inside the workspace (see below). 
+
+We can define crates in our `cargo.toml` file. Each package always has one binary crate, assuming that the `src` directory has a `main.rs`. If these conditions are present, a binary crate is automatically created with the same name as the package. It is the root module of your crate.
+
+For any `.rs` files that are defined in the same `src` directory, a library crate is automatically created for that file. 
+
+## Rules
+1. A package must have at least one crate
+2. A package can have either 0 or 1 library crates
+3. A package can have any number of binary crates
+
+To define multiple binary crates, a folder, `bin`, must be created under `src`. Each file in the `bin` directory represents a binary crate.
+
+## Modules
+To create a library crate with `cargo` in CLI, type `cargo new --lib (name)`
+
+Modules are specified using the `mod` keyword. Modules can be nested:
+```
+mod front_of_house {
+    mod hosting {
+        fn add_to_waitlist() {}
+        fn seat_at_table() {}
+}
+    mod serving {
+        fn take_order {}
+        // ...
+}
+```
+
+And the structure would look as follows:
+
+![image](https://github.com/JoeyTaubert/Capstone/assets/71150744/0bce771c-4c80-4439-b2ec-b4521c6cdb7b)
+
+To reference an item in your module tree, you need to specify a path:
+```
+// Absolute path
+crate::front_of_house::hosting::add_to_waitlist();
+
+// Relative path (starts from current module)
+front_of_house::hosting::add_to_waitlist();
+```
+
+## Privacy Rules
+By default, a child module and everything inside of it is private from the persepctive of the parent module, while child modules are able to view anything defined in their parent modules.
+
+We only should expose the functions we need to. A module or function can be made public using the `pub` keyword.
+
+```
+mod front_of_house {
+    pub mod hosting {
+        pub fn add_to_waitlist() {}
+}
+```
+
+To access the parent module, we can use the `super` keyword. 
+
+```
+fn serve_order() {}
+
+mod back_of_house {
+    fn fix_incorrect_order() {
+        super::serve_order(); // Allows us to access the parent module, 
+                              // which is crate in this case
+    }
+}
+```
+
+We can also make a struct public with the `pub` keyword. This can also be applied to any functions defined in an `impl` block. 
+>💡 Note that the `impl` block itself does not need to be made public, just the function defined within.
+
+Fields in structs also need to be made public if they are being accessed by the parent. 
+>💡 Unless all fields are public, a new instance of the struct cannot be created outside of the child module. 
+
+We can also make enums public. By default, if an enum is marked public, its variants are also made public. 
+
+## Use
+`use` allows you to bring a path into scope. This way, we do not need to specify the path. 
+
+The idomatic way to bring functions into scope is to bring the function's parent into scope. 
+
+If you are bringing struct's, enums, or other items into scope, it is idomatic to specify the full path with `use`. 
+>💡 The exception to this is if two items have conflicting names. A workaround to this is to use the `as` keyword to rename the item. (e.g. `use` crate::module `as` mod) 
+
+To allow external code to access a function that is being brought into scope via `use`, we prefix the line with the `pub` keyword.
+>💡 
+
+## The Glob Operator
+Allows us to bring in all of the items in a module into scope: 
+```
+use std::io::*;
+```
+
+## Modules in Separate Files
+Given a library crate 
