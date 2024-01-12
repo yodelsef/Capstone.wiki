@@ -289,4 +289,107 @@ use std::io::*;
 ```
 
 ## Modules in Separate Files
-Given a library crate 
+For large modules, it makes sense to give them their own library crate. To call that module into scope in another program (assuming the library crate is under the same `src/` directory, can call it with the `mod` keyword:
+```
+mod front_of_house; // Gets the module from ~/front_of_house.rs. This is a declaration.
+```
+
+To further extract submodules into their own files, you need to start with a subdirectory in the `src/` folder. For example, if `front_of_house.rs` is defined under `src/`, you can create a directory called `front_of_house` and store more modules in there. The structure would look like this:
+
+![image](https://github.com/JoeyTaubert/Capstone/assets/71150744/522d908f-1197-4d1b-a1ca-241a5a0739b5)
+>💡 The directory must have the same name as the parent module
+
+# Common Collections in Rust
+Collections allow you to store multiple values. Collections are stored on the heap, unlike arrays and tuples. 
+>💡 This means that collections can grow or shrink as needed
+
+## Vectors
+To define:
+```
+let v: Vec<i32> = Vec::new();
+```
+>💡 Vectors can hold any types of values. In this case, we needed to define the type since Rust cannot infer it (we defined it as empty, if we had defined it with values Rust could have inferred the type).
+
+To add to a vector, use the `push()` function:
+```
+v.psuh(1); // Pushes 1 to the vector
+```
+
+The `vec!` macro can be used to create a vector and give it values at the same time:
+```
+let v2 = vec![1, 2, 3]; 
+```
+>💡 Vectors will be dropped when they go out of scope
+
+To reference the third position of the vector:
+```
+let third = &v2[2];
+```
+>💡 Trying to access an index that does not exist, we will get an "index out of bound" runtime error. Doing this with an array will cause a compile time error.
+
+To handle gracefully using the `get()` method: 
+```
+match v2.get(2) {
+    Some(third) => println!("{}", third),
+    None() => println!("No third element"),
+}
+```
+
+We can iterate over the vector using a `for` loop:
+```
+for i in &v {
+    println!("{}", i);
+}
+```
+>💡 Could also take a mutable reference and modify each value
+
+Storing enums in a vector:
+```
+enum SpreadsheetCell {
+    Int(i32),
+    Float(f64),
+    Text(String),
+}
+
+let row = vec![
+    Int(i32),
+    Float(f64),
+    Text(String),
+];
+```
+
+To use this, we need to use a `match` statement to figure out which variant of the enum we have:
+```
+match &row[1] {
+    SpreadsheetCell::Int(i) => println!("{}", i),
+    _ => println!("Not a integer!")
+};
+```
+
+## Strings
+Strings are stored as a collection of UTF-8 encoded bytes. To create a new string:
+```
+let s1 = String::new(); // String type
+
+let s2 = "initial contents"; // &str type
+
+let s3 = s2.to_string(); // Convert &str to String
+
+let s4 = String::from("initial contents"); // Creates String type with contents that are technically &str
+```
+
+Append to a string with the `push_str()` method:
+```
+s.push_str("bar"); // Takes a string slice as we do not want to take ownership of the string we are passing in
+```
+
+Append a character:
+```
+s.push("!"); // Takes one character
+```
+
+Append using `+` operator:
+
+## HashMaps
+
+
