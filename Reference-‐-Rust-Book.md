@@ -389,6 +389,18 @@ s.push("!"); // Takes one character
 ```
 
 Append using `+` operator:
+```
+let s3: String = s1 + &s2;
+```
+
+format! macro does not take ownership of the variables when printing:
+```
+let s3 = format!("{}{}", s1, s2);
+```
+
+
+
+
 
 ## HashMaps
 
