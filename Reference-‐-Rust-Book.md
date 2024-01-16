@@ -466,9 +466,21 @@ scores.insert(String::from("Blue"), 10);
 scores.insert(String::from("Blue"), 20); //Overwrites
 ```
 ```
-scores.entry(String::from("Yellow")).or_insert(30);
-scores.entry(String::from("Yellow")).or_insert(40); //Adds a second entry
+scores.entry(String::from("Yellow")).or_insert(30); //Creates "Yellow" because that key does not yet exist
+scores.entry(String::from("Yellow")).or_insert(40); //Does nothing if "Yellow" exists
 ```
+>💡 Utilizes an entry enum that represents the value for a given key. We can call methods on that enum (`or_insert()`).
 
+### Word Counter Example
+Given a string, store the amount of times the word (key) was used (value) in a HashMap.
 
+```
+let mut map = HashMap::new();
 
+for word in text.split_whitespace() {
+    let count = map.entry(word).or_insert(0);
+    *count += 1;
+}
+
+println!("{:?}", map)
+```
