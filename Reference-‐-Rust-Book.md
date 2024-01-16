@@ -484,3 +484,94 @@ for word in text.split_whitespace() {
 
 println!("{:?}", map)
 ```
+
+# Error Handling
+`panic!()` - Macro that will immediately exit the program and print an error message.
+```
+panic!("Crash and burn.")
+```
+>💡 `RUST_BACKTRACE=1` env variable can be useful if a function is called in multiple places, we can determine where the function was called from. 
+
+## The Result Enum
+Used to handle errors gracefully. Defined as:
+```
+enum Result<T, E> {
+    Ok(T),
+    Err(E),
+}
+```
+>💡 `Ok(T)` represents the success case where `T` holds some generic data. `Err(E)` represents the error case where `E` holds the error information.
+
+## match Statement
+In error handling, widely useful to match for `Ok(T)` and `Err(E)` variants. For example:
+```
+let f = File::open("hello.txt");
+
+let f = match f {
+    Ok(file) => file,
+    Err(error) => panic!("Problem opening the file {:?}", error),
+};
+```
+
+## Handling Errors Gracefully
+To match on specific error types, we need to use the following crate:
+```
+use std::io::ErrorKind;
+```
+
+To match on specific errors:
+```
+let f = match f {
+    Ok(file) => file,
+    Err(error) => match error.kind() {
+        ErrorKind::NotFound => match File::create("hello.txt") { //If the error is of "NotFound", attempt to create the file
+            Ok(fc) => fc,
+            Err(e) => panic!("Problem creating the file {:?}", e), //If creating the file failed, panic!
+        }
+    }
+};
+```
+
+To match on other errors:
+```
+Err(error) => match error.kind() {
+        ErrorKind::NotFound => match File::create("hello.txt") { //If the error is of "NotFound", attempt to create the file
+            Ok(fc) => fc,
+            Err(e) => panic!("Problem creating the file {:?}", e), //If creating the file failed, panic!
+        }
+        other_error => { //Passes the other errors to other_error
+            panic!("Problem opening the file: {:?}", other_error)
+        }
+    }
+```
+
+So together we have:
+```
+let f = match f {
+    Ok(file) => file,
+    Err(error) => match error.kind() {
+        ErrorKind::NotFound => match File::create("hello.txt") { //If the error is of "NotFound", attempt to create the file
+            Ok(fc) => fc,
+            Err(e) => panic!("Problem creating the file {:?}", e), //If creating the file failed, panic!
+        }
+        other_error => { //Passes the other errors to other_error
+            panic!("Problem opening the file: {:?}", other_error)
+        }
+    }
+};
+```
+
+## Using Closures
+The equivalent code using closures looks like: (more on this later)
+```
+let f = File::open("hello.txt").unwrap_or_else(|error| {
+    if error.kind() == ErrorKind::NotFound {
+        File::create("hello.txt").unwrap_or_else(|error| {
+            panic!("Problem creating the file: {:?}", error);
+        })
+    } else {
+        panic!("Problem opening the file: {:?}", error);
+    }
+});
+```
+
