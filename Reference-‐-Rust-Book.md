@@ -93,7 +93,7 @@ struct Rectangle {
 
 impl Rectangle {
     fn area(&self) -> u32 {
-        self.width * self.height // Implicit return
+        self.width * self.height //Implicit return
     }
 }
 ```
@@ -221,7 +221,7 @@ mod front_of_house {
 }
     mod serving {
         fn take_order {}
-        // ...
+        //...
 }
 ```
 
@@ -231,10 +231,10 @@ And the structure would look as follows:
 
 To reference an item in your module tree, you need to specify a path:
 ```
-// Absolute path
+//Absolute path
 crate::front_of_house::hosting::add_to_waitlist();
 
-// Relative path (starts from current module)
+//Relative path (starts from current module)
 front_of_house::hosting::add_to_waitlist();
 ```
 
@@ -257,8 +257,8 @@ fn serve_order() {}
 
 mod back_of_house {
     fn fix_incorrect_order() {
-        super::serve_order(); // Allows us to access the parent module, 
-                              // which is crate in this case
+        super::serve_order(); //Allows us to access the parent module, 
+                              //which is crate in this case
     }
 }
 ```
@@ -291,7 +291,7 @@ use std::io::*;
 ## Modules in Separate Files
 For large modules, it makes sense to give them their own library crate. To call that module into scope in another program (assuming the library crate is under the same `src/` directory, can call it with the `mod` keyword:
 ```
-mod front_of_house; // Gets the module from ~/front_of_house.rs. This is a declaration.
+mod front_of_house; //Gets the module from ~/front_of_house.rs. This is a declaration.
 ```
 
 To further extract submodules into their own files, you need to start with a subdirectory in the `src/` folder. For example, if `front_of_house.rs` is defined under `src/`, you can create a directory called `front_of_house` and store more modules in there. The structure would look like this:
@@ -312,7 +312,7 @@ let v: Vec<i32> = Vec::new();
 
 To add to a vector, use the `push()` function:
 ```
-v.psuh(1); // Pushes 1 to the vector
+v.psuh(1); //Pushes 1 to the vector
 ```
 
 The `vec!` macro can be used to create a vector and give it values at the same time:
@@ -367,25 +367,27 @@ match &row[1] {
 ```
 
 ## Strings
+>💡 Unicode is a universal character set that represents characters from all of the well-known languages. Unicode is backwards compatible with ASCII. UTF-8 is a variable-width encoding for unicode. It is variable in nature because each character can be represented as 1-4 bytes.
+
 Strings are stored as a collection of UTF-8 encoded bytes. To create a new string:
 ```
-let s1 = String::new(); // String type
+let s1 = String::new(); //String type
 
-let s2 = "initial contents"; // &str type
+let s2 = "initial contents"; //&str type
 
-let s3 = s2.to_string(); // Convert &str to String
+let s3 = s2.to_string(); //Convert &str to String
 
-let s4 = String::from("initial contents"); // Creates String type with contents that are technically &str
+let s4 = String::from("initial contents"); //Creates String type with contents that are technically &str
 ```
 
 Append to a string with the `push_str()` method:
 ```
-s.push_str("bar"); // Takes a string slice as we do not want to take ownership of the string we are passing in
+s.push_str("bar"); //Takes a string slice as we do not want to take ownership of the string we are passing in
 ```
 
 Append a character:
 ```
-s.push("!"); // Takes one character
+s.push("!"); //Takes one character
 ```
 
 Append using `+` operator:
@@ -393,15 +395,80 @@ Append using `+` operator:
 let s3: String = s1 + &s2;
 ```
 
-format! macro does not take ownership of the variables when printing:
+`format!` macro does not take ownership of the variables when printing:
 ```
 let s3 = format!("{}{}", s1, s2);
 ```
 
+String cannot be indexed by an integer. This is primarily because, in UTF-8, characters can be 1-4 bytes long. 
 
+### Representation Methods
+* Bytes - A collection of bytes
+* Scalar Values - Can represent full characters or parts of characters
+* Grapheme Clusters - Represents each full character
+ 
+### Iterating
 
+The `.bytes()` method returns a collection of bytes. 
 
+The `.chars()` method returns the list of scalar values
+
+The ability to iterate over grapheme clusters requires the `unicode-segmentation` crate. 
+```
+use unicode_segmentation::UnicodeSegmentation;
+```
+
+Then, call the `graphemes()` method:
+```
+for g in "Namaste".graphemes(true) {
+    println!("{}", g);
+}
+```
 
 ## HashMaps
+Allows you to store key-value pairs. Uses a hashing function to determine how to place the keys & values into memory.
+
+To use:
+```
+use std::collections::HashMap;
+```
+
+### Example
+Given a blue and yellow team, track their score:
+```
+let blue = String::from("Blue");
+let yellow = String::from("Yellow");
+
+let mut scores = HashMap::new();
+
+scores.insert(blue, 10);
+scores.insert(yellow, 50); //More on insert() below
+```
+>💡 The HashMap takes ownership of `blue` and `yellow`. We could pass a reference to these variables, which would involve lifetimes.
+
+You can also get values with the `.get()` method:
+```
+let team_name = String::from("Blue");
+let score = scores.get(&team_name); //Reference to a key
+```
+>💡 Returns `Option<&i32>` because it is not certain that the requested key will be present
+
+To iterate over the HashMap:
+```
+for (key, value) in &scores {
+    println!("{}: {}", key, value);
+}
+```
+
+Adding entries can be done with `.insert()` and `.entry()`. 
+```
+scores.insert(String::from("Blue"), 10);
+scores.insert(String::from("Blue"), 20); //Overwrites
+```
+```
+scores.entry(String::from("Yellow")).or_insert(30);
+scores.entry(String::from("Yellow")).or_insert(40); //Adds a second entry
+```
+
 
 
