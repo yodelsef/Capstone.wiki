@@ -575,3 +575,71 @@ let f = File::open("hello.txt").unwrap_or_else(|error| {
 });
 ```
 
+## Useful Functions on Result Enum
+`.unwrap()` - Performs same function as matching on Ok(T) and Err(E). Will panic if Err.
+
+`.expect()` - Allows us to specify the error message that gets passed to panic!().
+
+## Error Propagation
+Usually, it is best to return errors to the caller function, rather than handle panics directly in the running function. This gives more control to the caller to decide what to do with that error. 
+```
+let f = File::open("hello.txt");
+
+let mut f = match f {
+    Ok(file) => file,
+    Err(e) => return Err(e),
+};
+```
+
+### The ? Operator
+`?` can be used in place of the above match statement. 
+```
+let f = File::open("hello.txt")?;
+```
+
+Another example is when using methods that return Result types:
+```
+match f.read_to_string(&mut s) {
+    Ok(_) => Ok(s),
+    Err(e) => Err(e),
+}
+```
+Can be shortened to:
+```
+f.read_to_string(&mut s)?;
+Ok(s)
+```
+>💡 Need to declare f as mutable
+
+You can only use it on functions that return `Result` or `Option`. To use ? in main, set it to return Result or Option.
+
+## Use Cases
+In general, use the Result enum with error propagation.
+
+Only use `panic!()` in exceptional circumstances. Circumstances where recovering from the error is not possible, and the program cannot continue because it is in a bad state.
+
+`.unwrap()` and `.expect()` can be used in prototyping and example code. Also useful for test code. Finally, they can be used where a function call will ALWAYS succeed.
+
+## Creating Custom Types for Validation
+Can create a custom type that handles data validation. This can be useful instead of implementing checks throughout the code, you can organize it into one location.
+
+```
+pub struct Guess {
+    value: i32,
+}
+``` 
+```
+impl Guess {
+    pub fn new(value: i32) -> Guess {
+        if value < 1 || value > 100 {
+            panic!("Guess value not valid, got {}", value);
+        }
+
+        Guess { value }
+    }
+
+    pub fn value(&self) -> i32 {
+        self.value
+    }
+}
+```
