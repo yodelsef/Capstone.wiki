@@ -7,6 +7,7 @@ Before getting into the ML concepts, however, I will focus on developing a tool 
 # Notes/Reference Pages
 >💡 Pages containing notes that I will need as a reference throughout the project
 * [Rust Coding](https://github.com/JoeyTaubert/Capstone/wiki/Reference-%E2%80%90-Rust-Coding)
+* [Rust Book]()
 * [Machine Learning](https://github.com/JoeyTaubert/Capstone/wiki/Reference-%E2%80%90-Machine-Learning)
 
 # Development Pages
@@ -18,6 +19,6 @@ Before getting into the ML concepts, however, I will focus on developing a tool 
 
 # Other
 >💡 References and Canvas assignments
-* [References](https://github.com/JoeyTaubert/Capstone/wiki/References)
+* [References](https://github.com/JoeyTaubert/Capstone/wiki/References) (Completely out of date)
 * [Potential Topic List](https://github.com/JoeyTaubert/Capstone/wiki/Potential-Topic-List) (To be removed)
 * [Topic Decomposition](https://github.com/JoeyTaubert/Capstone/wiki/Topic-Decomposition) (To be removed)
