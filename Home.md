@@ -7,7 +7,7 @@ Before getting into the ML concepts, however, I will focus on developing a tool 
 # Notes/Reference Pages
 >💡 Pages containing notes that I will need as a reference throughout the project
 * [Rust Coding](https://github.com/JoeyTaubert/Capstone/wiki/Reference-%E2%80%90-Rust-Coding)
-* [Rust Book]()
+* [Rust Book](https://github.com/JoeyTaubert/Capstone/wiki/Reference-%E2%80%90-Rust-Book)
 * [Machine Learning](https://github.com/JoeyTaubert/Capstone/wiki/Reference-%E2%80%90-Machine-Learning)
 
 # Development Pages
