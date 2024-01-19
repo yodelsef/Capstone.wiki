@@ -1,6 +1,6 @@
-My Network Forecasting project focuses on the prediction of network traffic via Artificial Intelligence. This project will specifically employ Machine Learning techniques, such as Deep Learning, to analyze historial network traffic data and make accurate predictions on future network traffic.
+My Network Forecasting project focuses on the prediction of network traffic via Artificial Intelligence. This project will specifically employ Machine Learning techniques, such as Long Short Term Memory (LTSM), to analyze historial network traffic data and make accurate predictions on future network traffic.
 
-Another core part of my project focuses on continuous network baselining of both historical and future data. I hope to use these statistics to perform anomaly detection. 
+Before getting into the ML concepts, however, I will focus on developing a tool for continuous network baselining of both historical and future data. I hope to use these statistics to perform anomaly detection via ML. 
 
 [Link to code](https://github.com/JoeyTaubert/Capstone)
 
