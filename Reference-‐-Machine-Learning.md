@@ -111,3 +111,13 @@ I think that unsupervised models could be good at detecting anomalies in traffic
 
 
 References: 3Blue1Brown YouTube Videos: [But what is a neural network?](https://www.youtube.com/watch?v=aircAruvnKk), [Gradient descent, how neural networks learn](https://www.youtube.com/watch?v=IHZwWFHWa-w) and [What is backpropagation really doing?](https://www.youtube.com/watch?v=Ilg3gGewQ5U).
+
+
+One model I would like to create would rate the confidence that a packet/conversation is suspicious. 
+
+Rate each packet based on how closely the bytes of the packet compare to a typical packet. (Issues would come in when you have encrypted data, but maybe we can ignore the payloads )
+
+Alternatively:
+1. Allow the model to interpret packets at the byte level.
+2. Allow the model to attempt to interpret/guess the purpose of the packet. This should reflect the packet's role in the overall conversation.
+3. Put the conversation together.
