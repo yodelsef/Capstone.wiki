@@ -9,7 +9,7 @@ In the video, `codemoon` shows how the network can quite easily solve a simple X
 I also have been using free time to continue learning about Rust. See [Reference - Rust Book](https://github.com/JoeyTaubert/Capstone/wiki/Reference-%E2%80%90-Rust-Book). 
 
 ## Issues
-I have made some edits to the program which have led to some errors I am working through. The Rust compiler gives great feedback on why an error may be present, and even usually provides the way to fix the issue. 
+I have made some edits to the program which have led to some errors I am working through. The Rust compiler gives great feedback on why an error may be present, and sometimes even provides the way to fix the issue. 
 >💡 Slow coding is a common issue for Rust developers. However, I am willing to put more time into the devlopment considering that my code will be very safe.
 
 ## Skills Improved/Lessons Learned
