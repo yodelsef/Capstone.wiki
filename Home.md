@@ -22,4 +22,4 @@ My Network Forecasting project focuses on the prediction of network traffic via 
 * [Potential Topic List](https://github.com/JoeyTaubert/Capstone/wiki/Potential-Topic-List) (To be removed)
 * [Topic Decomposition](https://github.com/JoeyTaubert/Capstone/wiki/Topic-Decomposition) (To be removed)
 * [Dependencies Table](https://github.com/JoeyTaubert/Capstone/wiki/Dependencies-Table)
-* [Capstone Implementation Weekly Reflection]()
+* [Capstone Implementation Weekly Reflection](https://github.com/JoeyTaubert/Capstone/wiki/Capstone-Implementation-Weekly-Reflection)
