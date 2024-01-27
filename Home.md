@@ -14,6 +14,7 @@ My Network Forecasting project focuses on the prediction of network traffic via 
 * [Packet Capture & Parsing](https://github.com/JoeyTaubert/Capstone/wiki/Dev-%E2%80%90-Packet-Capture-and-Parsing)
 * [Baselining](https://github.com/JoeyTaubert/Capstone/wiki/Dev-%E2%80%90-Baselining)
 * [GUI](https://github.com/JoeyTaubert/Capstone/wiki/Dev-%E2%80%90-GUI)
+* [ML (RNN)](https://github.com/JoeyTaubert/Capstone/wiki/Dev-%E2%80%90-Machine-Learning-Model-(RNN))
 
 # Other
 >💡 References and Canvas assignments
