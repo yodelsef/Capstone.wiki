@@ -25,6 +25,15 @@ I will need to put a lot of thought into how I will adapt the RNN to take inputs
 
 # Week 02 (1/28 - 2/3)
 ## Accomplishments
+The main accomplishment I made this week was understanding the new structure of my program. This mostly entails the features of the backend, and what moving parts are involved in it. I also decided I will be using a web frontend.
+
 ## Issues
+The main issue I ran into this week is deciding how I would implement the frontend. Until this point, I had envisioned using a native GUI for my application. However, I came to the realization that many modern cybersecurity tools use a web frontend. This format seems to be much more versatile, as the tool could be accessed from machines that do not have the app installed. 
+
+The conveniece factor does come with security implications. Proper IAM will need to be setup, and I will need to test the web app for vulnerabilities.
+
 ## Skills Improved/Lessons Learned
+I learned a bit about the `axum` webapp framework. Compared to other frameworks, `axum` has the most community support. While this is not going to be the main focus of my capstone from here on out, it is a very important piece of my program, seeing as this is where data will be respresented. 
+
 ## Thoughts
+While I made some strides on the structure of my overall program, I did not focus on the Machine Learning aspect of my project very much this week. Next week, I hope to transform my generic RNN into a proof of concept for my project. 
