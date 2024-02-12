@@ -121,3 +121,17 @@ Alternatively:
 1. Allow the model to interpret packets at the byte level.
 2. Allow the model to attempt to interpret/guess the purpose of the packet. This should reflect the packet's role in the overall conversation.
 3. Put the conversation together.
+
+
+# StatQuest with Josh Starmer
+## Neural Networks Explained
+
+## Back Propagation
+
+## ReLU/Activation Function
+
+## RNNs
+
+## LTSMs
+
+## Transformers
