@@ -1,3 +1,5 @@
+Jump to StatQuest
+
 # Deep Machine Learning Explained
 Deep Learning is a subset of Machine Learning that utilize deep neural networks to, in this case, perform predictive analysis. Deep learning, at its core, is just math. There are specific modern variants of neural networks that are good for specific purposes, but I will first explain a basic neural network (multilayer perceptron).
 
