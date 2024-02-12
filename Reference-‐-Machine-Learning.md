@@ -134,6 +134,6 @@ Alternatively:
 
 ## RNNs
 
-## LTSMs
+## LSTMs
 
 ## Transformers
