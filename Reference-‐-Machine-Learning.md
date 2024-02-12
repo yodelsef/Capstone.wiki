@@ -132,6 +132,8 @@ Alternatively:
 
 ## ReLU/Activation Function
 
+## Essential Matrix Algebra for Neural Networks
+
 ## RNNs
 
 ## LSTMs
