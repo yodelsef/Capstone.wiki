@@ -17,7 +17,7 @@ My Network Forecasting project focuses on the prediction of network traffic via 
 * [ML (RNN)](https://github.com/JoeyTaubert/Capstone/wiki/Dev-%E2%80%90-Machine-Learning-Model-(RNN))
 
 # Sprints
-* Sprint 1
+* [Sprint 1](https://github.com/JoeyTaubert/Capstone/wiki/Sprint-1)
 * Sprint 2
 * Sprint 3
 * Sprint 4
