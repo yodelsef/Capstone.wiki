@@ -37,3 +37,18 @@ I learned a bit about the `axum` webapp framework. Compared to other frameworks,
 
 ## Thoughts
 While I made some strides on the structure of my overall program, I did not focus on the Machine Learning aspect of my project very much this week. Next week, I hope to transform my generic RNN into a proof of concept for my project. 
+
+# Week 04 (2/4 - 2/10)
+## Accomplishments
+Finished RNN. See code for more. Also begun implementing WebApp framework, `axum`. 
+
+## Issues
+One issue that came about in my demonstration was that the network appeared to be wrong about 25% of the time. I will need to do some tuning to ensure the network is more accurate.
+
+I also need to begin testing for my Proof of Concept.
+
+## Skills Improved/Lessons Learned
+Improved my Rust skills. Also improved my understanding of RNNs.
+
+## Thoughts
+I want to get the Proof of Concept out of the way so I can begin developing the Long Short-Term Memory model, which will be my biggest challenge yet.
