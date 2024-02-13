@@ -20,3 +20,11 @@
 |  | Because I will be utilizing tshark for my packet capture, it will be useful to be able to utilize tshark for the analysis portion as well. This book on packet analysis with tshark will therefore be very useful. |
 | 10 | [Practical Packet Analysis, 3rd Edition. learning-oreilly-com.cobalt.champlain.edu, https://learning.oreilly.com/library/view/practical-packet-analysis/9781492020356/. Accessed 15 Sept. 2023.](https://learning-oreilly-com.cobalt.champlain.edu/library/view/practical-packet-analysis/9781492020356/) |
 |  | I like No Starch Press' books. This one on packet analysis should be very useful without going too in depth. |
+
+
+# Actual References
+| | Citation |
+|-|----------|
+| 1 | codemoon RNN from scratch in Rust |
+| 2 | StatQuest with Josh Starmer |
+| 3 | NANOG - Predicting Network Behavior Using Machine Learning | 
