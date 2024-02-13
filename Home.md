@@ -16,6 +16,12 @@ My Network Forecasting project focuses on the prediction of network traffic via 
 * [GUI](https://github.com/JoeyTaubert/Capstone/wiki/Dev-%E2%80%90-GUI)
 * [ML (RNN)](https://github.com/JoeyTaubert/Capstone/wiki/Dev-%E2%80%90-Machine-Learning-Model-(RNN))
 
+# Sprints
+* Sprint 1
+* Sprint 2
+* Sprint 3
+* Sprint 4
+
 # Other
 >💡 References and Canvas assignments
 * [References](https://github.com/JoeyTaubert/Capstone/wiki/References) (Completely out of date)
