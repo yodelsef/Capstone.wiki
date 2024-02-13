@@ -1,3 +1,12 @@
+# Actual References
+| | Citation |
+|-|----------|
+| 1 | codemoon RNN from scratch in Rust |
+| 2 | StatQuest with Josh Starmer |
+| 3 | NANOG - Predicting Network Behavior Using Machine Learning | 
+
+
+# References Assignment
 | | Citation |
 |-|----------|
 | 1 | [Nassar, Daniel J. Network Performance Baselining. Sams Publishing, 2000.](https://books.google.com/books?hl=en&lr=&id=mhzjK-laTpwC&oi=fnd&pg=PA1&dq=network+baselining&ots=q1qJX-kxST&sig=FIy-2wOJMMoukTSc2cGM9hwpZiw#v=onepage&q&f=false) |
@@ -22,9 +31,3 @@
 |  | I like No Starch Press' books. This one on packet analysis should be very useful without going too in depth. |
 
 
-# Actual References
-| | Citation |
-|-|----------|
-| 1 | codemoon RNN from scratch in Rust |
-| 2 | StatQuest with Josh Starmer |
-| 3 | NANOG - Predicting Network Behavior Using Machine Learning | 
