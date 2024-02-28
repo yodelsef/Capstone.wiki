@@ -126,16 +126,100 @@ Alternatively:
 
 
 # StatQuest with Josh Starmer
-## Neural Networks Explained
+## Essential Main Ideas of Neural Networks
+The point of a Neural Network is to make accurate predictions based off of its trained dataset. It does this by fitting a line to the dataset that it trains on. 
+
+![image](https://github.com/JoeyTaubert/Capstone/assets/71150744/171e110f-e675-4709-b261-bf3ee453de8c)
+
+A Neural Network consists of nodes and connections between the nodes. The connections have parameter values that are estimated when a line is fit to the dataset, through a process called back propagation. 
+
+Each node has a "curve" which can represent just a part of the line that is fit to the dataset. There are many of these, softplus, ReLU, Sigmoid, etc. These are called Activation Functions.
+
+A Neural Network has input nodes, hidden layers, and output nodes. You can have multiple input and output nodes, and you can have multiple hidden layers with varying numbers of nodes in each layer. When starting with a new Neural Network, you have to guess how many of these hidden layers to use and adjust based on performance. 
+
+To calculate one node, it follows the math like this:
+```
+a ( i * w + b )
+```
+>💡 Where *i* is the input value, *w* is a weight, *b* is a bias, and *a* is the activation function.
+
+The `i * w + b` calculation essentially gives us an x-axis coordinate for the activation function, which, when plugged in, will yield the y-axis coordinate. Through this process, we will essentially be resulting with a curve that corresponds to a narrow range of values from the activation function. Because the connections have different parameters, we will be using different parts of the activation function.
+
+By adding the resulting curves together, we can create the line of best fit for the data.
+
+![image](https://github.com/JoeyTaubert/Capstone/assets/71150744/91c3a9f2-09d8-4a56-9d60-922cbcaa13b1)
+
+![image](https://github.com/JoeyTaubert/Capstone/assets/71150744/cb7798fb-f706-4734-9646-00cd2fe63c08)
+
+## The Chain Rule
+A derivative essentially tells us how steep the slope of a line is at any given point. This is calculated using the Power Rule. The Power Rule is where you multiply an axis (x) value by its power, then raise it to the power minus 1.
+<pre>
+x = 2<sup>3</sup>
+dx = 3 * 2<sup>3-1</sup>
+</pre>
+
+The essence of The Chain Rule lies in the fact that we can use derivatives to make relationship connections between two sets of relationships. For example, if we know the relationship between height & weight, and we know the relationship between height & shoe size, we are able to determine the relationship between weight & shoe size.
+
+Most of the time we only know one of these relationships, and we must solve for the other relationship. This starts to get into some crazier algebra/calculus, so check out the quest!
+
+The Chain Rule most importantly applies to the Residual Sum of Squares, which is a commonly used loss function for Machine Learning algorithms. This is used to calculate the error in a neuron, or how far off our line is from the ideal fit. 
+
+Imagine we have the relationship between Height & Weight. We have a point (Observed Height) in the relationship, but we do not know where to put the line (Predicted Height) so that it goes through the point, so we randomly draw a line. 
+
+We can plot the difference (residual) on a graph: `Residual = (Observed - Predicted)`. Where the y-intercept of the line is plotted on the x-axis and the Residual is plotted on the y-axis. This represents our relationship between the residual and the intercept of the line. As we change the intercept of the line we placed on the Height & Weight relationship, the Residual & Intercept relationship also will change. 
+
+The Squared Residual is the relationship between the Residuals (x-axis) and the Squared Residuals (y-axis), where Residual<sup>2</sup> = (Observed - Predicted)<sup>2</sup>.
+
+The goal is to find where the derivative of the Squared Residual lies in respect to the Intercept is 0 (or its lowest possible value).
+
+Now we use The Chain Rule to do some maths that are kind of complicated, so check out the quest.  
+
+
+## Gradient Descent
+Least Squares is a linear regression process that uses some complicated math to figure out the line of best fit. It essentially will square the distance from each point to a given line. The more minimal this calculation, the better the fit of the line.
+
+Linear Regression is when we optimize the Intercept and Slope. Logistic Regression is when we optimize a "squiggle". There are many types of regression.
+
+Gradient Descent is useful because, if we use Gradient Descent to find the optimal line of best fit, we can also find the optimal "squiggle", or even the optimal clusters. 
+
+Assuming we know the slope and want to find the optimal intercept, we first need to pick a random intercept.
+
+We can evaluate how well the line fits the data with the Sum of the Squared Residuals (loss function). As we change the Intercept and calculate the Sum of Squared Residuals, we can graph the relationship. Usually the lowest value of the Sum of Squared Residuals is the best line of fit, but what if we have not already graphed the lowest point? We wouldn't want to graph EVERY point, that would take way too long.
+
+Gradient Descent makes sure we find the lowest point most effectively. It takes big steps when far away from the optimal, but much smaller steps as it approaches the lowest value (the size of the step is related to the slope). `Step size = slope * learning rate`. 
+
+Gradient Descent will stop when the step size is very close to 0 (0.0001). Gradient Descent will also stop after 1,000 steps.
+
+Gradient Descent is especially useful because it can be used when it is not possible to solve for when the derivative of the relationship of the Sum of Squared Residuals with respect to the x-axis value (Intercept in this case) equals 0.  
+
+Now, Gradient Descent gets more complicated when we want to find the best value for intercept AND slope. We get a 3d graph, where one axis is the Sum of Squared Residuals, one axis is the intercept, and one axis is the slope. Again, we want to find the lowest point on the resulting surface.
+
+More complicated maths here, check out the quest.
+
+The basic steps for Gradient Descent:
+
+1. Take the derivative of the Loss Function for each parameter in it
+2. Pick random values for the parameters
+3. Plug parameter values into the derivatives
+4. Calculate the step sizes: `Step Size = Slope x Learning Rate`
+5. Calculate the New Parameters: `New Parameter = Old Parameter - Step Size`
+6. Repeat 3-5 until the Step Size is very small or you reach the Maximum Number of Steps
+
+Stochastic Gradient Descent uses a randomly select subset of the data at every step, which can be useful when working with lots of data points.
 
 ## Back Propagation
 
+
 ## ReLU/Activation Function
+
 
 ## Essential Matrix Algebra for Neural Networks
 
+
 ## RNNs
 
+
 ## LSTMs
+
 
 ## Transformers
