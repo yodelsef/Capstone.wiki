@@ -208,9 +208,44 @@ The basic steps for Gradient Descent:
 Stochastic Gradient Descent uses a randomly select subset of the data at every step, which can be useful when working with lots of data points.
 
 ## Back Propagation
+Two main ideas:
+1. Using the Chain Rule to calculate derivatives
+2. Plugging the derivatives into Gradient Descent to optimize parameters
 
+We use The Chain Rule to find the derivative of the Sum of the Squared Residuals with respect to the derivative of a parameter we are trying to find. Using The Chain Rule, we can find the equation of this derivative, set the parameter to 0 temporarily (because it is a bias, a weight would be random), and plug it into Gradient Descent to find the lowest derivative of the relationship between the Sum of the Squared Residuals and the desired value. 
+
+When the step size of Gradient Descent approaches 0, we have the optimal parameter value. 
+
+When it comes to multiple parameters, we can optimize them at the same time. 
+
+We start with giving the weight parameters random values, and any biases start at 0. 
+>💡 Note that initializing weights can be done using Standard Normal Distribution, but this is only one of many ways to initialize weights
+
+Then, we calculate our initial curves using the values we have picked at random. 
+
+Based on the resulting curve, we calculate the Sum of the Squared Residuals to see how far off our curve is from what the curve should look like. We can plot the Sum of the Squared Residuals with respect to the unknown parameter. 
+
+We optimize the parameter by finding the derivative of the Sum of the Squared Residuals with respect to the parameter we are trying to find. Then, we plug this derivative into the Gradient Descent algorithm to find the optimal value for the parameter. 
+
+We can also do this for finding the optimal value of all parameters at the same time. 
+
+Insert crazy maths here, check out the quest.
 
 ## ReLU/Activation Function
+Activation functions are located in the hidden layers. It is also common to find an activation function right before the final output.
+
+When computing in a Neural Network, we start with an input. This input travels to the next neuron by being multiplied by a weight and added to a bias. This gives us an x-axis coordinate to plug into the Activation Function in the hidden layer.
+
+ReLU is an activation function that will output (or, give us a y-axis value) the larger number between either 0 or the input value. 
+
+ReLU has one small problem due to the nature of its shape. It is basically a bent shape, where it is flat and then becomes a straight diagonal line. This is an issue for Gradient Descent, because we cannot find a derivative of the point where we go from flat to diagonal. We get around this by defining the derivative as 0 or 1.  
+
+## Multiple Inputs and Outputs
+When we have one input, all inputs can be plotted on a single x-axis. When we have one output, all outputs can be plotted on a single y-axis. That makes it very simple to visualize these examples, and how the portions of the activation functions we use map to the graph. 
+
+
+
+
 
 
 ## Essential Matrix Algebra for Neural Networks
