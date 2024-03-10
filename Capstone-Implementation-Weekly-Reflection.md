@@ -52,3 +52,42 @@ Improved my Rust skills. Also improved my understanding of RNNs.
 
 ## Thoughts
 I want to get the Proof of Concept out of the way so I can begin developing the Long Short-Term Memory model, which will be my biggest challenge yet.
+
+# Weeks 05 - 08 (2/11 - 3/9)
+## Accomplishments
+The main accomplishments associated with Sprint 2 and Week 8 are changes in direction of my project, as well as understanding the math behind neural networks more. 
+
+**Some Changes in Direction and Further Considerations**
+* WebApp format, rather than a local program
+* Utilize SIEM logs, due to the fact that network TAPs/SPAN ports are expensive. However, going to continue using packet data for now.
+* NoSQL for storing data, however, will continue with flat files for now
+* May look into adapting an LLM for the main model
+    * However, I would like to build and test an LSTM, as I truly think it will be the most effective model
+
+**Learning the Math**
+* Primarily using a playlist from StatQuest with Josh Starmer ([link](https://www.youtube.com/playlist?list=PLblh5JKOoLUIxGDQs4LFFD--41Vzf-ME1))
+* Taking notes [here](https://github.com/JoeyTaubert/Capstone/wiki/Reference-%E2%80%90-Machine-Learning#statquest-with-josh-starmer)
+
+>💡 Because Rust, in comparison to Python, has less libraries available and is more low-level, I need to really understand the math that I will be using so I can build the models properly
+
+## Issues
+My main gripes in this sprint are:
+* To use NoSQL or flat files
+NoSQL could be a more efficient way to store and retrieve data, rather than using flat files. However, this will take some setup that is not really in the scope of this project.
+
+* Utilize SIEM logs or packet info
+Network TAPs/SPAN ports are generally expensive to implement, which could be a major drawback of a product like this. This is why I have the idea to instead utilize logs for anomaly detection. However, I would like to stick to the Network Forecasting idea, which will require use of packet data.
+
+## Skills Improved/Lessons Learned
+* Improved my calculus skills, learned that the math is a bit more complicated than I thought, but is still manageable
+* Improved my application design skills, considering things like cost of TAP/SPAN and how I would be storing data.
+
+## Thoughts
+Overall, I am exciting to begin developing my LSTM network. I also want to continue learning about the math behind these networks so I can effectively implement the model using Rust. 
+
+
+# Week ## (Start Date - End Date)
+## Accomplishments
+## Issues
+## Skills Improved/Lessons Learned
+## Thoughts
