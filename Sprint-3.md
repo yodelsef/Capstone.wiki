@@ -2,6 +2,7 @@
 The deliverable for this sprint can be split into two main pieces:
 * LSTM network development
     * Decide whether I will take in raw packet bytes, use computed metrics, or another input source
+    * Implement new concepts, building on RNN
 * WebApp dashboard
     * To display the network forecast, and other info
 
