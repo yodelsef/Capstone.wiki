@@ -149,3 +149,35 @@ Open up MongoDB:
 mongosh
 ```
 
+Create a new database:
+```
+use captures
+```
+
+Create the main table that we will be storing the data in:
+```
+db.createCollection("packets")
+```
+>💡 Instead of creating many tables for each day/month, I can just utilize indexing to mark the start of each day.
+
+Inserting an entry looks like this, which will be handled automatically by the capture program within Rust:
+```
+db.traffic.insertOne({
+    time: ISODate("2023-12-24T04:28:41.257Z"),
+    protocol: "UDP",
+    sourceMAC: "00:50:56:c0:00:08",
+    destinationMAC: "ff:ff:ff:ff:ff:ff",
+    sourceIP: "192.168.14.1",
+    sourcePort: 57621,
+    destinationIP: "192.168.14.255",
+    destinationPort: 57621,
+    length: 86,
+    payload: [69, 0, 0, 72, ...] // Truncated 
+});
+```
+>💡 This structure is just an example, and does not reflect the actual structure of the data
+
+Querying data looks like this:
+```
+db.packets.find({ protocol: "TCP" })
+```
