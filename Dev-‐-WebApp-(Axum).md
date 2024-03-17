@@ -84,7 +84,8 @@ async fn plain_text() -> &'static str {
 ```
 >💡 `&'static` represents an immutable reference with a lifetime. Lifetimes in Rust are used to make sure that a reference does not outlive the data it refers to. `'static` is the longest possible lifetime, where the reference is allowed to live for the entire duration of the program. String literals (and other literal constants) will have a `'static'` lifetime because they are baked into the final program.
 
-**Error Handling**
+### Error Handling
+
 Errors do not generally need to be handled in axum when only using async functions as handlers. You may need to do some error handling if you are embedding a general `Service` (or more than one), or using middleware. If this is the case, errors could be produced, and axum needs to know how to convert the error into a response. 
 
 Error handling documentation: [axum::error_handling](https://docs.rs/axum/latest/axum/error_handling/index.html)
