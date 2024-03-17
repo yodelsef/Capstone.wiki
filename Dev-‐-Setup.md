@@ -12,7 +12,7 @@ I decided to set up a virtual machine to begin with. I am planning to prototype 
 
 I downloaded an .iso for Ubuntu 22.04, and used it to create the virtual machine. This was a default install, besides opting out of sending system reports.
 
-# Git Clone
+# Git Clone my Repo
 > This was taken from my tech journal repo
 1. Install Git on your box
 ```
