@@ -2,6 +2,8 @@ There were a few main components I needed to setup to begin development:
 1. Ubuntu Server
 2. Git Repo
 3. Rust Compiler + VSCode IDE
+4. Wireshark/Tshark (not actually needed anymore)
+5. MongoDB
 
 # Ubuntu Server
 I decided to use a Ubuntu server for this project because it is a very popular flavor of Linux that I have some experience with. It is also widely recognized as a good server operating system. Sites like Wikipedia and Quora run on Ubuntu systems.
