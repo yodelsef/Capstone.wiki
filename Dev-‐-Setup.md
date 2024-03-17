@@ -110,4 +110,41 @@ sudo usermod -aG wireshark joey
 ```
 >💡 This requires a re-log to take effect.
 
-Then I am all set up!
+## MongoDB
+I had been planning to use flat files, but MongoDB is a more stable method of storing my data. 
+
+To install and set up MongoDB, I follow their official documentation here: [mongodb.com](https://www.mongodb.com/docs/manual/tutorial/install-mongodb-on-ubuntu/)
+
+1. Install `gnupg` and `curl`, I already had these installed:
+```
+sudo apt-get install gnupg curl
+```
+2. Import the MongoDB public GPG key:
+```
+curl -fsSL https://www.mongodb.org/static/pgp/server-7.0.asc | sudo gpg -o /usr/share/keyrings/mongodb-server-7.0.gpg --dearmor
+```
+3. Create the list file, `/etc/apt/sources.list.d/mongodb-org-7.0.list`, for MongoDB
+```
+echo "deb [ arch=amd64,arm64 signed-by=/usr/share/keyrings/mongodb-server-7.0.gpg ] https://repo.mongodb.org/apt/ubuntu jammy/mongodb-org/7.0 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-7.0.list
+```
+4. Reload local package database
+```
+sudo apt-get update
+```
+5. Install MongoDB
+```
+sudo apt-get install -y mongodb-org
+```
+>💡 Creates `/var/lib/mongodb` and `/var/log/mongodb` directories. Also creates `mongodb` user.
+
+The configuration file for MongoDB can be found at `/etc/mongod.conf`
+
+Run MongoDB:
+```
+sudo systemctl start mongod
+```
+
+Open up MongoDB:
+```
+mongosh
+```
