@@ -102,4 +102,7 @@ pub async fn capture () {
 ```
 insert_packet_to_mongo(packet_data).await.expect("[-]ERROR: Failed to start insert_packet_to_mongo function.");
 ```
->💡 The only issue I see with this is that the `.await` will cause the thread to pause, and packets that come in during that pause will not be captured. To avoid this, I will need to capture all the packets in a batch, and then write them all to MongoDB at once. 
+
+The only issue I have at the moment is that the `.await` will cause the thread to pause, and packets that come in during that pause will not be captured. 
+
+To fix this, I will need to take a multi-threaded approach, where one thread captures packets, and one thread writes them to the database. 
