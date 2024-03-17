@@ -9,7 +9,7 @@ My Network Forecasting project focuses on the prediction of network traffic via 
 * [Machine Learning](https://github.com/JoeyTaubert/Capstone/wiki/Reference-%E2%80%90-Machine-Learning)
 
 # Development Pages
->💡 Documentation on the different milestones of the project
+>💡 Documentation on the development of the project
 * [Setup](https://github.com/JoeyTaubert/Capstone/wiki/Dev-%E2%80%90-Setup)
 * [Packet Capture & Parsing](https://github.com/JoeyTaubert/Capstone/wiki/Dev-%E2%80%90-Packet-Capture-and-Parsing)
 * [Baselining](https://github.com/JoeyTaubert/Capstone/wiki/Dev-%E2%80%90-Baselining)
@@ -25,9 +25,9 @@ My Network Forecasting project focuses on the prediction of network traffic via 
 * Sprint 4
 
 # Other
->💡 References and Canvas assignments
-* [References](https://github.com/JoeyTaubert/Capstone/wiki/References) (Completely out of date)
+>💡 References and other Canvas assignments
+* [Capstone Implementation Weekly Reflection](https://github.com/JoeyTaubert/Capstone/wiki/Capstone-Implementation-Weekly-Reflection)
+* [Dependencies Table](https://github.com/JoeyTaubert/Capstone/wiki/Dependencies-Table)
 * [Potential Topic List](https://github.com/JoeyTaubert/Capstone/wiki/Potential-Topic-List) (To be removed)
 * [Topic Decomposition](https://github.com/JoeyTaubert/Capstone/wiki/Topic-Decomposition) (To be removed)
-* [Dependencies Table](https://github.com/JoeyTaubert/Capstone/wiki/Dependencies-Table)
-* [Capstone Implementation Weekly Reflection](https://github.com/JoeyTaubert/Capstone/wiki/Capstone-Implementation-Weekly-Reflection)
+* [References](https://github.com/JoeyTaubert/Capstone/wiki/References) (Completely out of date)
