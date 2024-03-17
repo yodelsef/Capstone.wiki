@@ -99,7 +99,7 @@ Middleware can enable functionality in axum. Some of the advantages are as follo
 * Metrics and Monitoring: Middleware can collect data about request handling, such as timing information, which can be used for monitoring and performance tuning.
 * Third-party Integrations: such as OAuth providers or API gateways, which abstracts away the complexities of these integrations from the core application logic.
 
-It is possible that middleware will become necessary for my end product, but I will be avoiding this to begin with. 
+Considering I am using MongoDB, it is possible that middleware will become necessary for my end product. 
 
 >💡 More advanced concepts like state sharing/`State` extractor, request extensions, and closure captures may be covered later
 
