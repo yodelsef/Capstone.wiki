@@ -1,9 +1,9 @@
-Development details on the packet capture program. 
+Development details on the packet capture program. While I would like to be able to take in PCAPs, that is a feature for down the road.
 > The main code for this file can be found here: [main.rs](https://github.com/JoeyTaubert/Capstone/blob/main/rust-testing2/src/main.rs)
 
 # The Logic
 At a high level, this is what the packet capture will do:
-1. Recieve desired network interface from the user
+1. Receive desired network interface from the user
 2. Start a capture on that network interface
 3. Parse captures for essential information
 4. Pass all essential information into a custom data type
@@ -75,4 +75,31 @@ I can do further analysis for protocols like HTTP, HTTPS/TLS, QUIC, DNS, SSDP, N
 This data is being stored as flat files, but when I set up my WebApp I will transfer to a NoSQL-style database.
 
 # Storing the Data w/ MongoDB
+Storing the data requires a few more prereqs:
+```
+use mongodb::{bson::{doc, Bson, Document}, Client, Collection};
+use tokio;
+```
 
+The `mongodb` crate is a client-side library that allows Rust programs to interact with MongoDB deployments. 
+>💡 One of the main challenges I faced with implementing this was that "the driver contains a fully async API." This required me to change up my code for async use
+
+The `tokio` crate supplies an async runtime which is needed for interacting with MongoDB. 
+
+I created a new function, `insert_packet_into_mongo()`, which takes in an instance of my `PacketStruct` data type, passes the data fields to MongoDB, and returns a Result (Ok or Error).
+
+This required some changes:
+1. I had to update the function definition for my `main()` function so it can be transformed into an async function
+```
+#[tokio::main]
+pub async fn main() {
+```
+2. I also had to update the definition of the `capture()` function so it is marked as async
+```
+pub async fn capture () {
+```
+3. And then call my `insert_packet_into_mongo()` function from `capture()`
+```
+insert_packet_to_mongo(packet_data).await.expect("[-]ERROR: Failed to start insert_packet_to_mongo function.");
+```
+>💡 The only issue I see with this is that the `.await` will cause the thread to pause, and packets that come in during that pause will not be captured. To avoid this, I will need to capture all the packets in a batch, and then write them all to MongoDB at once. 
