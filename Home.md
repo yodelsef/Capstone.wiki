@@ -20,7 +20,7 @@ My Network Forecasting project focuses on the prediction of network traffic via 
 # Sprints
 * [Sprint 1](https://github.com/JoeyTaubert/Capstone/wiki/Sprint-1)
 * ~~Sprint 2~~
-* Sprint 3
+* [Sprint 3](https://github.com/JoeyTaubert/Capstone/wiki/Sprint-3)
 * Sprint 4
 
 # Other
