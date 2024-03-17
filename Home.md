@@ -18,6 +18,7 @@ My Network Forecasting project focuses on the prediction of network traffic via 
 * [WebApp - axum](https://github.com/JoeyTaubert/Capstone/wiki/Dev-%E2%80%90-WebApp-(Axum))
 
 # Sprints
+>💡 Info for each sprint
 * [Sprint 1](https://github.com/JoeyTaubert/Capstone/wiki/Sprint-1)
 * ~~Sprint 2~~
 * [Sprint 3](https://github.com/JoeyTaubert/Capstone/wiki/Sprint-3)
