@@ -71,3 +71,5 @@ I can fix this by creating a new match statement for the `IpNextHeaderProtocols`
 >💡 Example of ICMPv6 getting caught
 
 I can do further analysis for protocols like HTTP, HTTPS/TLS, QUIC, DNS, SSDP, NTP, etc., but that is not necessary. At this point, I do not need this because these are all protocols that run on top of TCP/UDP.
+
+This data is being stored as flat files, but when I set up my WebApp I will transfer to a NoSQL-style database.
