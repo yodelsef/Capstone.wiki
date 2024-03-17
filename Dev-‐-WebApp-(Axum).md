@@ -12,7 +12,7 @@ The Network Forecasting project will take shape in the form of a WebApp. This is
 ## Defining the Stack
 * Language - Rust
 * Framework - axum
-* Database - MongoDB/NoSQL (currently flat files)
+* Database - MongoDB (NoSQL)
 * Frontend UI - HTML5/CSS3/JavaScript
 
 ## Hosting
