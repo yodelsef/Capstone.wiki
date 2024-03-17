@@ -9,7 +9,8 @@ Some of the notable advantages of `axum` are as follows:
 * Simple and predictable error handling that make it easy to convert errors into responses
 
 ## Essential Concepts
-**Routing**
+
+### Routing
 
 `Router` is the type that is used to route a specific URL path to a handler. 
 
@@ -22,7 +23,7 @@ let app = Router::new()
 ```
 >💡 Where `root`, `get_foo`, `post_foo`, and `foo_bar` are handlers
 
-**Handlers**
+### Handlers
 
 A `handler` is an async function that accepts zero or more `extractors` as arguments, and returns something that can be converted into a response.
 
@@ -38,7 +39,7 @@ async fn string_handler() -> String {
 }
 ```
 
-**Extractors**
+### Extractors
 
 `Extractors` are how we pick apart a request for the information that the handler will need. An `extractor` is a type that implements [FromRequest](https://docs.rs/axum/latest/axum/extract/trait.FromRequest.html) or [FromRequestParts](https://docs.rs/axum/latest/axum/extract/trait.FromRequestParts.html).
 
@@ -51,7 +52,7 @@ async fn path(Path(user_id): Path<u32>) {}
 ```
 
 
-**Responses**
+### Responses
 
 A response is returned by the handler. Any type that implements [IntoResponse](https://docs.rs/axum/latest/axum/response/trait.IntoResponse.html) can be returned by a handler.
 
@@ -68,7 +69,7 @@ Errors do not generally need to be handled in axum when only using async functio
 
 Error handling documentation: [axum::error_handling](https://docs.rs/axum/latest/axum/error_handling/index.html)
 
-**Middleware**
+### Middleware
 
 Middleware can enable functionality in axum. Some of the advantages are as follows (ChatGPT helped with parts of this):
 
