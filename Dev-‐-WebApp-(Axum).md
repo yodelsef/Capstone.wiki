@@ -1,4 +1,24 @@
 # Overview
+The Network Forecasting project will take shape in the form of a WebApp. This is the modern standard for tools, which I feel was mostly driven by the move to cloud infrastructure and the SaaS model. 
+
+## Defining the WebApp
+### Core Features
+1. Packet captures
+2. Computation of key traffic metrics
+3. Prediction of future key traffic metrics
+4. Network capacity/demand metrics
+5. Anomaly detection
+
+## Defining the Stack
+* Language - Rust
+* Framework - axum
+* Database - MongoDB/NoSQL (currently flat files)
+* Frontend UI - HTML5/CSS3/JavaScript
+
+## Hosting
+Hosting would likely be done via AWS or another cloud service. However, until testing is complete, I will not be utilizing any cloud services.
+
+# axum
 The WebApp framework I am using for this project is [axum](https://docs.rs/axum/latest/axum/).
 
 Some of the notable advantages of `axum` are as follows:
