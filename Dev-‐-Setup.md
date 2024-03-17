@@ -95,7 +95,7 @@ Finally, I sync up my GitHub repo:
 2. `git commit -m "Add rust_testing`
 3. `git push`
 
-## Wireshark/Tshark
+# Wireshark/Tshark
 I first install Wireshark by heading to the Ubuntu Software app and searching for Wireshark. I can directly install it from here.
 
 To install `tshark`, I run:
@@ -110,7 +110,7 @@ sudo usermod -aG wireshark joey
 ```
 >💡 This requires a re-log to take effect.
 
-## MongoDB
+# MongoDB
 I had been planning to use flat files, but MongoDB is a more stable method of storing my data. 
 
 To install and set up MongoDB, I follow their official documentation here: [mongodb.com](https://www.mongodb.com/docs/manual/tutorial/install-mongodb-on-ubuntu/)
