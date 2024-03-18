@@ -111,3 +111,9 @@ tokio::spawn(async move {
     insert_packet_to_mongo(packet_data).await.expect("[-]ERROR: Failed to start insert_packet_to_mongo function.");
 });
 ```
+
+The only side effect of this is that my packets are not stored in the exact order that they came in. However, they do have their numbering and timestamps in tact, which can be used to reorder. Also, computing key metrics does not require that the packets are in the order that they were captured.
+
+Example of packet entry in MongoDB:
+
+![image](https://github.com/JoeyTaubert/Capstone/assets/71150744/362a6454-a35a-4c4f-bab2-9d2d30e6a2b0)
