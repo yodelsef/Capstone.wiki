@@ -1,4 +1,4 @@
-# Week 01 (1/21 - 1/27)
+# Week 01 (1/22 - 1/28)
 ## Accomplishments
 This week I made good progress on my RNN. I primarily followed [this](https://www.youtube.com/watch?v=DKbz9pNXVdE) video, where `codemoon` takes you through developing a neural network without relying on many external librarys (just relying on `Rand`, used for random number generation.)
 
@@ -23,7 +23,7 @@ I will need to put a lot of thought into how I will adapt the RNN to take inputs
 3. How many hidden layers of computation? (Not many due to issue of exploding/vanishing gradient).
 4. What will the output look like and how will I interpret this? 
 
-# Week 02 (1/28 - 2/3)
+# Week 02 (1/29 - 2/4)
 ## Accomplishments
 The main accomplishment I made this week was understanding the new structure of my program. This mostly entails the features of the backend, and what moving parts are involved in it. I also decided I will be using a web frontend.
 
@@ -38,7 +38,7 @@ I learned a bit about the `axum` webapp framework. Compared to other frameworks,
 ## Thoughts
 While I made some strides on the structure of my overall program, I did not focus on the Machine Learning aspect of my project very much this week. Next week, I hope to transform my generic RNN into a proof of concept for my project. 
 
-# Week 04 (2/4 - 2/10)
+# Week 04 (2/5 - 2/11)
 ## Accomplishments
 Finished RNN. See code for more. Also begun implementing WebApp framework, `axum`. 
 
@@ -53,7 +53,7 @@ Improved my Rust skills. Also improved my understanding of RNNs.
 ## Thoughts
 I want to get the Proof of Concept out of the way so I can begin developing the Long Short-Term Memory model, which will be my biggest challenge yet.
 
-# Weeks 05 - 08 (2/11 - 3/9)
+# Weeks 05 - 08 (2/12 - 3/10)
 ## Accomplishments
 The main accomplishments associated with Sprint 2 and Week 8 are changes in direction of my project, as well as understanding the math behind neural networks more. 
 
@@ -85,6 +85,12 @@ Network TAPs/SPAN ports are generally expensive to implement, which could be a m
 ## Thoughts
 Overall, I am exciting to begin developing my LSTM network. I also want to continue learning about the math behind these networks so I can effectively implement the model using Rust. 
 
+
+# Week 09 (3/11 - 3/17)
+## Accomplishments
+## Issues
+## Skills Improved/Lessons Learned
+## Thoughts
 
 # Week ## (Start Date - End Date)
 ## Accomplishments
