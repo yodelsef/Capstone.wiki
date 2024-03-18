@@ -105,4 +105,9 @@ insert_packet_to_mongo(packet_data).await.expect("[-]ERROR: Failed to start inse
 
 The only issue I have at the moment is that the `.await` will cause the thread to pause, and packets that come in during that pause will not be captured. 
 
-To fix this, I will need to take a multi-threaded approach, where one thread captures packets, and one thread writes them to the database. 
+To fix this, I will encapsulate the call to `insert_packet_into_mongo()` so that a new async task is spawned to handle writing to MongoDB:
+```
+tokio::spawn(async move {
+    insert_packet_to_mongo(packet_data).await.expect("[-]ERROR: Failed to start insert_packet_to_mongo function.");
+});
+```
