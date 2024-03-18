@@ -88,9 +88,52 @@ Overall, I am exciting to begin developing my LSTM network. I also want to conti
 
 # Week 09 (3/11 - 3/17)
 ## Accomplishments
+This week yielded tangible results that I am very happy with:
+* Further fleshed out WebApp structure, stood up "Hello World" example
+    * See [Dev - WebApp (Axum)](https://github.com/JoeyTaubert/Capstone/wiki/Dev-%E2%80%90-Setup#mongodb)
+* Implemented MongoDB
+    * See [MongoDB](https://github.com/JoeyTaubert/Capstone/wiki/Dev-%E2%80%90-Setup#mongodb)
+* Edited capture program to push packet data to MongoDB
+    * See [Storing the Data w/ MongoDB](https://github.com/JoeyTaubert/Capstone/wiki/Dev-%E2%80%90-Packet-Capture-and-Parsing#storing-the-data-w-mongodb)
+
 ## Issues
+The main issue this week popped up while I was editing my capture program to push packet data into MongoDB.
+
+The `mongodb` crate in Rust relies heavily on its fully async API that supports `tokio` to make this happen. I have not done much with async Rust yet (although I did dedicate some time over winter break to getting at least introduced to the concept). 
+
+The current program flow is as follows:
+1. Packet is captured
+2. Packet is passed to parsing function, where all data fields are parsed out and passed to an instance of my `PacketStruct` type
+3. The `PacketStruct` is passed to the `insert_packet_to_mongo()` function
+4. Move on to next packet
+
+The issue arises when we pass the packet info into MongoDB. Due to the async nature of the API, we must `.await` until the DB interaction is finished until we can resume capturing packets. This is obviously not desirable, as I don't want to miss any packets coming in.
+
+The solution is to spawn an async task via `tokyo` that will handle the DB operation:
+```
+tokio::spawn(async move {
+    insert_packet_to_mongo(packet_data).await.expect("[-]ERROR: Failed to start insert_packet_to_mongo function.");
+});
+```
+
+I had some other minor issues around marking my `main()` and `capture()` functions as async, but it was a quick fix.
+
 ## Skills Improved/Lessons Learned
+* General Rust Coding
+* Async Rust (tokio)
+* axum (WebApp)
+* MongoDB 
+
+I learned that async Rust can introduce unintended side-effects that may not always be desirable. It is important to understand these concepts. I was lucky that I had enough understanding to catch my mistake and fix it. 
+
 ## Thoughts
+I have paved the way for another extremely productive week. What I would like to get done over the next week are as follows:
+* Edit `analysis.rs` to query database for packet data, compute key metrics, and store key metrics in DB
+* Edit `ml.rs` to take in key metrics from DB and predict future metrics
+* Set up WebApp
+    * Import logic
+    * Design frontend layout
+
 
 # Week ## (Start Date - End Date)
 ## Accomplishments
