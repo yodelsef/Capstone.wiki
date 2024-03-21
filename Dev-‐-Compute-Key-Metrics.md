@@ -63,3 +63,9 @@ db.packets.deleteMany({});
 ```
 
 # The Coding
+
+Stuff about querying data from Mongo using Rust
+
+Stuff on computing the key metrics
+
+Stuff on saving key metrics
