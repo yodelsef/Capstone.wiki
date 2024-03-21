@@ -1,10 +1,12 @@
 I need to condense the packets into key metrics that I can feed the model. 
 
 Key metrics include:
-1. Network traffic in bytes
+1. Total size of network traffic in bytes
     * Average packet size
     * Total amount in timeframe
-2. 
+2. Metrics on specific IPs
+    * How many packets were sent/came from `x` IP/port
+3. 
 
 # Inserting, Querying, Deleting Data from MongoDB
 
