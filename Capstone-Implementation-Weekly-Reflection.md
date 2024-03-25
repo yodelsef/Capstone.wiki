@@ -134,9 +134,45 @@ I have paved the way for another extremely productive week. What I would like to
     * Import logic
     * Design frontend layout
 
+# Week 10 (3/18 - 3/24)
+## Accomplishments
+* Worked on analysis piece of program
+    * Reprogrammed so that data is retrieved from MongoDB
+    * Working on computing and storing key metrics
+* Figured out top deliverables by the end of Sprint 3
+    * Finish editing **analysis.rs**
+    * Change **ml.rs** to take inputs from DB query
+    * Work on WebApp
+        * HTML Frontend/UI
+        * Import logic into `axum` framework
+## Issues
+My major issue this week was figuring out how to query MongoDB from Rust.
 
+I primarily wanted to base my query on timestamps, so I can get all the data for a certain time period. For now, this is a start.
+
+The first metric I am using is the total data in bytes that was seen in the time period. 
+
+I was able to get the program to query based on (greater than) a start timestamp and (less than) an end timestamp. This gets all packets between the start and end timestamps. 
+
+Then, I grab all of the **length** fields, and add it. This gives me total bytes across all packets in the time period.
+
+If I use three of these calculations, I could get the totals for the last three days. Then, I can pump them over to the Neural Network, where I will get an output prediction of the next day.
+
+## Skills Improved/Lessons Learned
+* Rust coding
+    * `mongodb` crate
+* Project management
+    * Identifying deliverables 
+
+## Thoughts
+Next week I plan to set aside plenty of time to finish my top priorities. I would like to get the main logic finished, so then I can being to build out the WebApp. 
+
+If I can get this done before the start of Sprint 4, I will be in good shape to put polishing touches on the model and UI. 
+
+<!--
 # Week ## (Start Date - End Date)
 ## Accomplishments
 ## Issues
 ## Skills Improved/Lessons Learned
 ## Thoughts
+-->
