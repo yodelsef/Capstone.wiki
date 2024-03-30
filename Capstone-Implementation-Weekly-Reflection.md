@@ -171,6 +171,12 @@ If I can get this done before the start of Sprint 4, I will be in good shape to 
 
 # Week 11 (3/25 - 31)
 ## Accomplishments
+* Created new database "metrics" in MongoDB for holding key metrics
+    * Each metric will have its own collection (e.g. total_size, source_port, etc...)
+* Analysis program now computes key metrics and inserts them into DB
+* ML program now gets inputs from "metrics" database
+
+
 ## Issues
 ## Skills Improved/Lessons Learned
 ## Thoughts
