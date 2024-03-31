@@ -1,8 +1,11 @@
 # Deliverable Statement
 The deliverable for this sprint can be split into two main pieces:
-* LSTM network development
-    * Decide whether I will take in raw packet bytes, use computed metrics, or another input source
-    * Implement new concepts, building on RNN
+* Stand up database
+    * MongoDB
+* Alter logic to interact with database
+    * cap.rs - Send packet data to MongoDB collection "packets" in the "captures" database
+    * analysis.rs - Pull packet data from MongoDB, insert calculation into various collections under a "metrics" database
+    * ml.rs - Pull inputs from "metrics" database
 * WebApp dashboard
     * To display the network forecast, and other info
 
