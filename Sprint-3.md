@@ -24,6 +24,8 @@ The deliverable for this sprint can be split into two main pieces:
 2. Configure MongoDB
 3. Set up database structure
 
+See [MongoDB](https://github.com/JoeyTaubert/Capstone/wiki/Dev-%E2%80%90-Setup#mongodb)
+
 ## Edit logic
 1. Edit cap.rs
     * Need to insert packet data into the database in a parsable format
@@ -34,12 +36,16 @@ The deliverable for this sprint can be split into two main pieces:
     * Need to pull RNN inputs from Mongo
     * May need to insert the predicted value into Mongo, depending how visualization works 
 
+See [Storing the Data w/ MongoDB](https://github.com/JoeyTaubert/Capstone/wiki/Dev-%E2%80%90-Packet-Capture-and-Parsing#storing-the-data-w-mongodb)
+
 ## Stand up WebApp
 1. Import business logic into axum's format
     * Routers - Routes a specific URL path to a handler
     * Handler - Function that accepts and extractor, returns a response
     * Extractor - Used to pick apart requests to obtain the data needed for processing
 2. Develop frontend UI
+
+See [Dev - WebApp (axum)](https://github.com/JoeyTaubert/Capstone/wiki/Dev-%E2%80%90-WebApp-(Axum)#overview)
 
 
 # References
