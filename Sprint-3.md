@@ -40,3 +40,7 @@ The deliverable for this sprint can be split into two main pieces:
     * Handler - Function that accepts and extractor, returns a response
     * Extractor - Used to pick apart requests to obtain the data needed for processing
 2. Develop frontend UI
+
+
+# References
+[References](https://github.com/JoeyTaubert/Capstone/wiki/References)
