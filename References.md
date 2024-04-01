@@ -5,6 +5,9 @@
 | 2 | StatQuest with Josh Starmer |
 | 3 | NANOG - Predicting Network Behavior Using Machine Learning | 
 | 4 | 3Blue1Brown - But what is a neural network? |
+| 5 | Axum Documentation |
+| 6 | MongoDB Documentation |
+
 
 
 # References Assignment
