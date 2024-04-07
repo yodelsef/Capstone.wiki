@@ -143,7 +143,7 @@ My first iteration of the capture program is a command-line tool which requires 
 
 It is important to keep these user interactions in mind because we will need to alter the WebApp to not just display information, but also to receive information. 
 
-## Major Issues
+## Troubleshooting Handlers
 One major issue was with both of my functions that received the HTML forms as parameters. 
 
 Rust is not very good at giving good error messages for axum's handlers, which is why there was a `#[debug_handler]` macro created for this purpose. It instantly told me what the issue was:
