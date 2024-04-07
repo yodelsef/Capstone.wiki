@@ -1,13 +1,26 @@
 # Deliverable Statement
+The main deliverable of to wrap up my capstone project is to finish the WebApp with a page that visualizes my RNN. This will be a great talking point for my final presentation, and will be cool to look at the data that I generate.
 
 # Objectives
+* Finish WebApp structure
+    * Analysis page
+    * ML/Predictions page
+        * Visualize RNN within WebApp
+    * MongoDB page
+* Tune model (for better data output/implementing LSTM concepts)
+* Polish UI ❓
+* WebApp Security review ❓
 
 # Discrete Tasks
+* WebApp - Analysis page
+* WebApp - ML/Predictions page
+* WebApp - MongoDB page
+* Tune RNN model
+
+[Link to project board](https://github.com/users/JoeyTaubert/projects/2/views/1)
 
 
-
-
-# Old 
+# Old Content
 
 # Objectives
 * Rewrite RNN so that it incorporates LSTM concepts. Currently, the RNN implements the following concepts:
