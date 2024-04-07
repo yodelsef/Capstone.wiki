@@ -135,3 +135,19 @@ async fn main() {
 }
 ```
 
+# Transferring Capture
+My first iteration of the capture program is a command-line tool which requires two user interactions:
+1. Pick the interface
+2. Specify number of packets to capture
+>💡 Specifying the number of packets is purely for testing purposes for my project
+
+It is important to keep these user interactions in mind because we will need to alter the WebApp to not just display information, but also to receive information. 
+
+## Major Issues
+One major issue was with both of my functions that received the HTML forms as parameters. 
+
+Rust is not very good at giving good error messages for axum's handlers, which is why there was a `#[debug_handler]` macro created for this purpose. It instantly told me what the issue was:
+
+![image](https://github.com/JoeyTaubert/Capstone/assets/71150744/a268f817-5525-4661-8331-8f9acb037262)
+>💡 Pretty neat!!
+
