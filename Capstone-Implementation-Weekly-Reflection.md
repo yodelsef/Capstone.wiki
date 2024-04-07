@@ -169,17 +169,63 @@ Next week I plan to set aside plenty of time to finish my top priorities. I woul
 
 If I can get this done before the start of Sprint 4, I will be in good shape to put polishing touches on the model and UI. 
 
-# Week 11 (3/25 - 31)
+# Week 11 (3/25 - 4/7)
 ## Accomplishments
 * Created new database "metrics" in MongoDB for holding key metrics
     * Each metric will have its own collection (e.g. total_size, source_port, etc...)
 * Analysis program now computes key metrics and inserts them into DB
-* ML program now gets inputs from "metrics" database
+* Continued working on importing logic into WebApp
+* WebApp progress
+    * Capture page created and completed
+        * Allows you to set interface & number of packets
+        * Allows you to start captures
+    * Began work on analysis page 
 
 
 ## Issues
+The first major issue I ran into when creating the capture page was the introduction of a new topic that I needed to learn: shared states. 
+
+I needed to capture some user input, which I wanted to display to the user on a separate page. To be able to display this data across multiple pages (handlers), I needed to implement a shared state for the parameters. 
+
+```
+#[derive(Clone, Deserialize, Default)]
+/// Struct for holding the capture parameters
+struct CaptureParams {
+    interface: String,
+    num_packets: u32,
+}
+
+// State tracking of the capture parameters for shared state
+#[derive(Clone, Default)]
+struct CaptureConfig {
+    capture_params: Arc<RwLock<CaptureParams>>, // Rwlock for preventing multiple threads from writing to the data at once
+}
+```
+
+This led into my second issue, which occured with my handlers that process the user input. I needed these functions to take in the form and the state as parameters. After looking into this issue for hours, I found a handy procedural macro `#[debug_handler]`, provided by the `axum-macros` crate. 
+
+My issue was in the order of the parameters, which I had as Form, State. The Form parameter consumes the entire request body, so that State will not be processed properly. The fix was to put the Form parameter as the last parameter.
+
+```
+async fn submit_capture(
+    State(state): State<CaptureConfig>,
+    Form(data): Form<CaptureParams>,
+) -> Redirect {
+    let mut params = state.capture_params.write().await;
+    params.interface = data.interface;
+    params.num_packets = data.num_packets;
+    Redirect::to("/capture.html")
+}
+```
+
 ## Skills Improved/Lessons Learned
+* WebDev
+* Rust coding
+* Code troubleshooting
+
 ## Thoughts
+I hope to finish the basic pages in the next week, so that I can focus my time on visualizing the RNN as a good talking point for my presentation. 
+
 
 <!--
 # Week ## (Start Date - End Date)
