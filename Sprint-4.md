@@ -1,3 +1,13 @@
+# Deliverable Statement
+
+# Objectives
+
+# Discrete Tasks
+
+
+
+
+# Old 
 
 # Objectives
 * Rewrite RNN so that it incorporates LSTM concepts. Currently, the RNN implements the following concepts:
