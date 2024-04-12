@@ -10,6 +10,10 @@ Web framework that only really provides routing and request handlers. All of the
 
 `matchit` used for matching routes.
 
+`tower`
+
+`tokio`
+
 ## HTTP Methods
 `axum::routing` supports many HTTP methods, found [here](https://docs.rs/axum/latest/axum/routing/index.html)
 >💡 You can use `MethodFilter` to bundle methods (for example, a route can take a get OR post)
