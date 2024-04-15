@@ -90,8 +90,6 @@ B = [[1, 4],
      [3, 6]]
 ```
 
-
-
 In code:
 
 ![image](https://github.com/JoeyTaubert/Capstone/assets/71150744/4e59de37-a123-491c-a0ca-79935c58495c)
