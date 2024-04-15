@@ -14,6 +14,7 @@ Our matrix definition looks like this:
 ![image](https://github.com/JoeyTaubert/Capstone/assets/71150744/aeeab5eb-6a08-40f1-a9a7-8b2341226434)
 
 ## impls
+Functions or methods that can be called on any variable with type `Matrix`
 
 ### Randomizer
 Weights generally start as a randomized number. To achieve this, we will need a function that will place random weights in the matrix:
@@ -77,7 +78,7 @@ In code, this looks like:
 >💡 Matrices need to be the exact same dimensions!
 
 ### Transpose
-Transposing a matrix is when the rows are flipped into columns, and the columns are flipped into rows. For example:
+Used during back propagation. Transposing a matrix is when the rows are flipped into columns, and the columns are flipped into rows. For example:
 
 ```
 // Matrix A (2x3)
@@ -96,4 +97,6 @@ In code:
 
 
 ### Map
+Map is used during feed forward to map the activation function onto the output. Also used during back propagation to undo the mapping from feed forward. It looks like this:
 
+![image](https://github.com/JoeyTaubert/Capstone/assets/71150744/d1d10444-d695-4f9e-8b36-cc7b887443e4)
