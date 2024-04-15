@@ -226,6 +226,54 @@ async fn submit_capture(
 ## Thoughts
 I hope to finish the basic pages in the next week, so that I can focus my time on visualizing the RNN as a good talking point for my presentation. 
 
+# Week 12 (4/8 - 4/14)
+## Accomplishments
+* Touched up Capture page
+* Started on Analysis page
+* Switched gears to finishing the model
+    * Working on allowing user input to dictate
+        * training inputs/targets
+        * prediction of following timeline
+        * continuous training and predicting
+
+## Issues
+No major issues this week, aside from only having one week left...
+
+## Skills Improved/Lessons Learned
+* Rust coding
+    * Axum
+    * RNN
+* Math skills
+    * Linear algebra - matrix arithmetic, linear regression
+    * Calculus - derivatives, the chain rule
+
+## Thoughts
+I have a strict timeline on how I can finish out the project:
+
+Phase 1: FINISH MODEL (Due 4/15)
+* Training datasets with targets (based on real data)
+* Get some one-minute datasets
+    * depending on training needs, may need more datasets
+* For each dataset 
+    * take metrics of each 10 second interval
+    * pump first 5 metrics as training
+    * 6th metric as target
+* On the dataset you would like the prediction of (NOT ONE THAT HAS ALREADY BEEN TRAINED ON), provide first 5 metrics 
+compare output to the 6th metric of that dataset
+* Pull feed-forward inputs from metrics database based on current time
+
+Phase 2: Continuous training (Due 4/17)
+* Pull training datasets on the fly by computing timestamps and querying Mongo
+* Grab target value based on real metric once it comes in and train on it
+
+Phase 3: WebApp (Due 4/19)
+* Submitting analysis form (may skip this, analysis will be automated)
+* Predictions page
+    * https://users.rust-lang.org/t/is-it-possible-to-create-and-show-plotters-graphs-directly-via-axum-without-wasm/98554 
+* Mongo page (for interacting with the database
+    * Commented out currently
+
+
 
 <!--
 # Week ## (Start Date - End Date)
