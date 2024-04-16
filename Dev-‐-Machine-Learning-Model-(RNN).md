@@ -157,4 +157,20 @@ In code:
 ![image](https://github.com/JoeyTaubert/Capstone/assets/71150744/d0ee75c3-a2c2-4df2-be33-69b9fe38fd64)
 
 
-### main()
+# main()
+We need to do a few things to get the neural network up and running:
+* Set training inputs
+* Set training targets
+* Initialize the RNN
+* Run the `train()` function
+* Feed forward real data to get output
+
+## Inputs and Targets
+
+## Initialize the RNN
+
+## Train
+
+## Get Output
+
+# PoCs
