@@ -209,15 +209,11 @@ Now that you understand how the network is functioning under the hood, lets see 
 ### Scaling
 The one caveat I had with my packet size PoC is that I needed to scale my data down to between 0 - 1. Because my testing data has a strict range, I will scale it between the minimum (3312) and the maximum (11808) size values using the following formula:
 
-![image](https://github.com/JoeyTaubert/Capstone/assets/71150744/6201feb3-2703-4f3f-a229-3caccc7b4bc0)
-
-![image](https://github.com/JoeyTaubert/Capstone/assets/71150744/e5206b1d-833f-471d-a1e9-1e7353970155)
+![image](https://github.com/JoeyTaubert/Capstone/assets/71150744/0a674b29-776f-4faf-8b67-720c3ce54bd4)
 
 And then I can transform the prediction back into the actual byte size with this formula:
 
-![image](https://github.com/JoeyTaubert/Capstone/assets/71150744/6829827d-502a-4dcb-9f81-b606c1012286)
-
-![image](https://github.com/JoeyTaubert/Capstone/assets/71150744/5c2d62e7-388a-4874-9d8e-cfecb11c5d8e)
+![image](https://github.com/JoeyTaubert/Capstone/assets/71150744/0ab01be7-787c-47b3-9e65-84435792613c)
 
 ### PoC
 
