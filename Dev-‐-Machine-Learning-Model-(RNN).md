@@ -207,7 +207,7 @@ Now that you understand how the network is functioning under the hood, lets see 
 
 ## Predicting Packet Size
 ### Scaling
-The one caveat I had with my packet size PoC is that I needed to scale my data down to between 0 - 1. Because my testing data has a strict range, I will scale it between the minimum (3312) and the maximum (11808) size values using the following formula:
+The one caveat I had with my packet size PoC is that I needed to scale my data down to between 0 - 1. Because my testing data has a strict range, I will scale using the following formula:
 
 ![image](https://github.com/JoeyTaubert/Capstone/assets/71150744/0a674b29-776f-4faf-8b67-720c3ce54bd4)
 
