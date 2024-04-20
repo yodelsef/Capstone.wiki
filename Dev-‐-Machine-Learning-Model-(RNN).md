@@ -216,6 +216,35 @@ And then I can transform the prediction back into the actual byte size with this
 ![image](https://github.com/JoeyTaubert/Capstone/assets/71150744/0ab01be7-787c-47b3-9e65-84435792613c)
 
 ### PoC
+We collect 6 datasets total, 5 for training, and 1 for testing. These datasets are comprised of six data points each, which represent the total size in bytes of packets that came in over 10 seconds of time. The first 5 data points will be used for training, where we will be trying to predict the next 10 seconds.
 
+Our inputs are as follows:
+
+![image](https://github.com/JoeyTaubert/Capstone/assets/71150744/54b1d8a2-4756-4e8c-936a-6b345b583565)
+
+And we set our targets for each dataset:
+
+![image](https://github.com/JoeyTaubert/Capstone/assets/71150744/4c3156e1-0910-407b-a6b9-bdcccb2e7120)
+
+Initialize our neural network (I played around with the layers already):
+
+![image](https://github.com/JoeyTaubert/Capstone/assets/71150744/30bdf5ed-253b-4144-b9c3-2636e09ba438)
+
+Train:
+
+![image](https://github.com/JoeyTaubert/Capstone/assets/71150744/d83b4e37-e2b8-4014-85c7-e421a7e591dd)
+
+Provide inputs for our test dataset (this dataset was NOT in the training):
+
+![image](https://github.com/JoeyTaubert/Capstone/assets/71150744/5281bc03-b39b-4e1e-a198-2ff2cd973330)
+
+And feed forward to get a prediction of the sixth data point, or the final 10 seconds, of the dataset:
+
+![image](https://github.com/JoeyTaubert/Capstone/assets/71150744/852f180a-66ae-4c30-89fa-0b3e7bdf7c13)
+
+And the result is in!!
+
+![image](https://github.com/JoeyTaubert/Capstone/assets/71150744/081a0abc-c428-4693-8a2f-6fbea6900980)
 
 ## Detecting Malicious Packets
+
