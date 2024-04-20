@@ -51,6 +51,7 @@ C = [[(1*7 + 2*9 + 3*11), (1*8 + 2*10 + 3*12)],
 ```
 
 In code, this looks like:
+
 ![image](https://github.com/JoeyTaubert/Capstone/assets/71150744/75e3bd44-e5ff-4f9a-8e9b-7b88caada392)
 >💡 Dot multiplication requires that the number of columns in matrix A equals the number of rows in matrix B
 
@@ -166,11 +167,44 @@ We need to do a few things to get the neural network up and running:
 * Feed forward real data to get output
 
 ## Inputs and Targets
+Inputs and targets are what train the neural network. In this example, we demonstrate training for an XOR operation:
+
+![image](https://github.com/JoeyTaubert/Capstone/assets/71150744/f1e18b05-de19-4b6a-a5c9-d68135c729b3)
+
+Then, we specify the associated target values. This is what we want the network to output when it sees the combination:
+
+![image](https://github.com/JoeyTaubert/Capstone/assets/71150744/3f04044c-005e-4a48-bdb8-952d511ccb0f)
+
 
 ## Initialize the RNN
+The next step is to initialize our neural network object. We need to specify the amount of layers, the activation function, and the learning rate.
+
+![image](https://github.com/JoeyTaubert/Capstone/assets/71150744/d1401618-8ca0-427c-a27b-95a1215c85d6)
+>💡 NOTE, we need to specify 2 neurons in the first layer, as we are taking two input values in each dataset. We also need to specify one neuron in the final layer, as we are expecting one output value.
 
 ## Train
+Then, we simply run our training function on the neural network:
 
-## Get Output
+![image](https://github.com/JoeyTaubert/Capstone/assets/71150744/2ebd2398-97be-4075-80ef-27002fd60dec)
+
+
+## Feed In Real Data
+Now that the network is tuned, we can test it by feeding forward our test case:
+
+![image](https://github.com/JoeyTaubert/Capstone/assets/71150744/27847aae-cb37-46ca-9c14-26fe520ceb06)
+
+Note that, when running the network, we want to see the output, specifically the data section, which looks like this:
+
+![image](https://github.com/JoeyTaubert/Capstone/assets/71150744/0a980679-a592-4fc9-b8aa-596e6975125b)
+
+Now we can see the result in our compiled binary:
+
+![image](https://github.com/JoeyTaubert/Capstone/assets/71150744/9eabfb2c-e488-43f7-83f1-5cce70b8af03)
+
 
 # PoCs
+Now that you understand how the network is functioning under the hood, lets see how we can apply it.
+
+## Predicting Packet Size
+
+## Detecting Malicious Packets
