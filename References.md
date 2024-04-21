@@ -1,12 +1,12 @@
 # Actual References
-| | Citation |
-|-|----------|
-| 1 | codemoon RNN from scratch in Rust |
-| 2 | StatQuest with Josh Starmer |
-| 3 | NANOG - Predicting Network Behavior Using Machine Learning | 
-| 4 | 3Blue1Brown - But what is a neural network? |
-| 5 | Axum Documentation |
-| 6 | MongoDB Documentation |
+| | Citation | Link |
+|-|----------|------|
+| 1 | codemoon RNN from scratch in Rust | [link](https://www.youtube.com/watch?v=DKbz9pNXVdE&t=1s&pp=ygUZY29kZW1vb24gUk5OIGZyb20gc2NyYXRjaA%3D%3D) |
+| 2 | StatQuest with Josh Starmer | [link](https://www.youtube.com/watch?v=CqOfi41LfDw&list=PLblh5JKOoLUIxGDQs4LFFD--41Vzf-ME1&index=2) |
+| 3 | NANOG - Predicting Network Behavior Using Machine Learning | [link](https://www.nanog.org/news-stories/nanog-tv/working-home/predicting-network-behavior/) |
+| 4 | 3Blue1Brown - But what is a neural network? | [link](https://www.youtube.com/watch?v=aircAruvnKk) |
+| 5 | Axum Documentation | [link](https://docs.rs/axum/latest/axum/) |
+| 6 | MongoDB Documentation | [link](https://www.mongodb.com/docs/) |
 
 
 
