@@ -16,7 +16,7 @@ The above tasklist changed alot as the sprint progressed. While I still want to 
 
 * Traffic Size Predictions
 * Analyzing DNS Traffic
-* Detecting the "Ping of Death"
+* Detecting a SYN flood
 
 I also spent a lot of time detailing how the model actually works in code. See [Dev - Machine Learning Model (RNN)](https://github.com/JoeyTaubert/Capstone/wiki/Dev-%E2%80%90-Machine-Learning-Model-(RNN))
 
