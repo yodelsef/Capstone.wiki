@@ -19,7 +19,7 @@ The main deliverable of to wrap up my capstone project is to finish the WebApp w
 
 [Link to project board](https://github.com/users/JoeyTaubert/projects/2/views/1)
 
-
+<!---
 # Old Content
 
 # Objectives
@@ -75,3 +75,5 @@ The following concepts will need to be implemented in code.
 * New Activation Function (ReLU or Softsign)
 * Set Dropout Rates for Connections Between LSTM Cells
 * New State Vectors for Hidden State and Cell State
+
+--->
