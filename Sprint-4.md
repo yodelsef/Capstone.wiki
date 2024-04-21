@@ -12,7 +12,7 @@ The main deliverable of to wrap up my capstone project is to finish the WebApp w
 * WebApp Security review ❓
 
 ## Task Write Ups
-The above tasklist changed alot as the sprint progressed. While I still want to create the visualization piece, I opted to do more work with the neural network to see where I can push it (these proof of concepts are demonstrated and discussed in the Sprint 4 report assignment in Canvas). 
+The above tasklist changed a lot as the sprint progressed. While I still want to create the visualization piece, I opted to do more work with the neural network to see where I can push it (demonstrated and discussed in the Sprint 4 report Canvas assignment). 
 
 * Traffic Size Predictions
 * Analyzing DNS Traffic
