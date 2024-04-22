@@ -29,9 +29,19 @@ The above tasklist changed a lot as the sprint progressed. While I still want to
 I also spent a lot of time detailing how the model actually works in code. See [Dev - Machine Learning Model (RNN)](https://github.com/JoeyTaubert/Capstone/wiki/Dev-%E2%80%90-Machine-Learning-Model-(RNN))
 
 # Project Outcomes
+Overall, I had a lot of fun with learning about and playing around with machine learning. 
 
+I learned the basics of Rust, and some more advanced concepts as well. I think this will be super useful for me in the future if I want to continue in tool development.
 
+I learned about machine learning, specifically nerual networks. I learned about how they work, and I learned how we can use them to perform prediction and analysis tasks.
 
+I directly applied these skills to predicting the total size, in bytes, of packets captured by a machine. I hope to continue my work through the final "off-week" of capstone to apply these predictions to real-time data. 
+
+I also explored the surface of DNS packet analysis using machine learning, as well as looking at detecting SYN flood attacks. 
+
+I spent some time working on a WebApp, which I hope to use to display the real-time data, if I can get to this part during the last "off-week."
+
+I hope to continue to develop this project into the future. I want to push the prediction mechanism further by predicting traffic size a day in advance. I also want to look more into creating models of user traffic for anomaly detection. I would also like to experiment further with what I can do by providing a neural network with raw packet data, and see what trends it can pick up on without any outside intervention. 
 
 <!---
 # Old Content
