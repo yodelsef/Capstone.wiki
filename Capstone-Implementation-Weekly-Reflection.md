@@ -273,7 +273,30 @@ Phase 3: WebApp (Due 4/19)
 * Mongo page (for interacting with the database
     * Commented out currently
 
+# Week 13 (4/15 - 4/21)
+## Accomplishments
+* Polished Packet Size PoC
+* Started on DNS Exfil PoC
+* Started on SYN FLood PoC
 
+## Issues
+The main issues I had this week was in during the process of data collection and handling for my new PoCs. I had written my original capture and analysis programs with packet size in mind as a metric. 
+
+If I wanted to pull out other metrics (e.g. domain field of DNS requests) to store in MongoDB, I needed to overhaul my capture program and analysis program to be able to capture relevant metadata in the packets, as well as compute the needed metrics.
+
+This meant that, for my newly started PoCs, I needed to create my own datasets that could scale properly to work as inputs for my network. 
+
+## Skills Improved/Lessons Learned
+* Rust Programming
+    * Specifically using nested `for` loops to access a Vec<Vec<f64>>
+* Neural Networks
+    * How training affects outputs
+    * What kinds of outputs we can actually get
+        * Boolean (e.g. 0, 1. No, yes. Undetected, detected. etc...)
+        * Values (e.g. packet size)
+
+## Thoughts
+I would like to still create a good visualization on my WebApp. If I don't get to this, I will at least be manually creating some graphics. 
 
 <!--
 # Week ## (Start Date - End Date)
