@@ -19,7 +19,7 @@ The main deliverable of to wrap up my capstone project is to finish the WebApp w
 
 [Link to project board](https://github.com/users/JoeyTaubert/projects/2/views/1)
 
-## Task Write Ups
+# Task Write Ups
 The above tasklist changed a lot as the sprint progressed. While I still want to create the visualization piece in the WebApp, I opted to do more work with the neural network to see where I can push it (demonstrated and discussed in the Sprint 4 report Canvas assignment). 
 
 * Traffic Size Predictions
@@ -27,6 +27,10 @@ The above tasklist changed a lot as the sprint progressed. While I still want to
 * Detecting a SYN flood
 
 I also spent a lot of time detailing how the model actually works in code. See [Dev - Machine Learning Model (RNN)](https://github.com/JoeyTaubert/Capstone/wiki/Dev-%E2%80%90-Machine-Learning-Model-(RNN))
+
+# Project Outcomes
+
+
 
 
 <!---
