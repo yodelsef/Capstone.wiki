@@ -14,7 +14,6 @@ My Network Forecasting project focuses on the prediction of network traffic via 
 * [Setup](https://github.com/JoeyTaubert/Capstone/wiki/Dev-%E2%80%90-Setup)
 * [Packet Capture & Parsing](https://github.com/JoeyTaubert/Capstone/wiki/Dev-%E2%80%90-Packet-Capture-and-Parsing)
 * [Compute Key Metrics](https://github.com/JoeyTaubert/Capstone/wiki/Dev-%E2%80%90-Compute-Key-Metrics)
-* [GUI](https://github.com/JoeyTaubert/Capstone/wiki/Dev-%E2%80%90-GUI)
 * [ML (RNN)](https://github.com/JoeyTaubert/Capstone/wiki/Dev-%E2%80%90-Machine-Learning-Model-(RNN))
 * [WebApp - axum](https://github.com/JoeyTaubert/Capstone/wiki/Dev-%E2%80%90-WebApp-(Axum))
 
