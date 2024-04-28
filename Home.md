@@ -7,6 +7,7 @@ My Network Forecasting project focuses on the prediction of network traffic via 
 * [Rust Coding](https://github.com/JoeyTaubert/Capstone/wiki/Reference-%E2%80%90-Rust-Coding)
 * [Rust Book](https://github.com/JoeyTaubert/Capstone/wiki/Reference-%E2%80%90-Rust-Book)
 * [Machine Learning](https://github.com/JoeyTaubert/Capstone/wiki/Reference-%E2%80%90-Machine-Learning)
+* [Axum](https://github.com/JoeyTaubert/Capstone/wiki/Reference-%E2%80%90-Axum)
 
 # Development Pages
 >💡 Documentation on the development of the project
