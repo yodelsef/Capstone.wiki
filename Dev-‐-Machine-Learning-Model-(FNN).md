@@ -246,5 +246,3 @@ And the result is in!!
 
 ![image](https://github.com/JoeyTaubert/Capstone/assets/71150744/081a0abc-c428-4693-8a2f-6fbea6900980)
 
-## Detecting Malicious Packets
-
