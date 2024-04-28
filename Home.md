@@ -26,8 +26,6 @@ My Network Forecasting project focuses on the prediction of network traffic via 
 
 # Other
 >💡 References and other Canvas assignments
+* [References](https://github.com/JoeyTaubert/Capstone/wiki/References) 
 * [Capstone Implementation Weekly Reflection](https://github.com/JoeyTaubert/Capstone/wiki/Capstone-Implementation-Weekly-Reflection)
 * [Dependencies Table](https://github.com/JoeyTaubert/Capstone/wiki/Dependencies-Table)
-* [Potential Topic List](https://github.com/JoeyTaubert/Capstone/wiki/Potential-Topic-List) (To be removed)
-* [Topic Decomposition](https://github.com/JoeyTaubert/Capstone/wiki/Topic-Decomposition) (To be removed)
-* [References](https://github.com/JoeyTaubert/Capstone/wiki/References) (Completely out of date)
