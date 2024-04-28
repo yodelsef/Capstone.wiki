@@ -244,7 +244,7 @@ ReLU has one small problem due to the nature of its shape. It is basically a ben
 When we have one input, all inputs can be plotted on a single x-axis. When we have one output, all outputs can be plotted on a single y-axis. That makes it very simple to visualize these examples, and how the portions of the activation functions we use map to the graph. 
 
 
-
+WIP
 
 
 
