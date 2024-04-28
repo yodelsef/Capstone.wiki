@@ -1,4 +1,4 @@
-My Network Forecasting project focuses on the prediction of network traffic via Artificial Intelligence. This project will specifically employ Machine Learning models, such as Feedforward Neural Networks (FNNs) and Long Short Term Memory (LSTM), to analyze historical network traffic data and make accurate predictions on future network traffic. I also hope to use these statistics to perform network forecasting and anomaly detection. 
+Welcome to my Capstone project! This project focuses on utilizing Machine Learning methods, specifically Feedforward Neural Networks (FNNs) to predict network trends, and do other types of network analysis. 
 
 [Link to code](https://github.com/JoeyTaubert/Capstone)
 
