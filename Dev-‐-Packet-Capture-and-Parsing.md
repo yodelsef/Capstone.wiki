@@ -117,3 +117,17 @@ The only side effect of this is that my packets are not stored in the exact orde
 Example of packet entry in MongoDB:
 
 ![image](https://github.com/JoeyTaubert/Capstone/assets/71150744/362a6454-a35a-4c4f-bab2-9d2d30e6a2b0)
+
+## Deleting Generated Packets
+Pretty easy to delete all generated packets by specifying timestamp w/ regex:
+```
+db.packets.deleteMany({
+  "timestamp": {
+    $regex = '^2024-04-07'
+  }
+})
+```
+
+For example, I just generated 50 packets:
+
+![image](https://github.com/JoeyTaubert/Capstone/assets/71150744/df031fcf-22c1-49c0-a9d4-e347bd7bd235)
