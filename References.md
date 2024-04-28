@@ -12,7 +12,7 @@
 | 9 | A guide to the types of machine learning algorithms and their applications | [link](https://www.sas.com/en_gb/insights/articles/analytics/machine-learning-algorithms.html) |
 | 10 | Rust Tutorial Full Course | [link](https://www.youtube.com/watch?v=ygL_xcavzQ4) |
 | 11 | The Rust Lang Book - Let's Get Rusty | [link](https://www.youtube.com/playlist?list=PLai5B987bZ9CoVR-QEIN9foz4QCJ0H2Y8) |
-
+| 12 | Make an AI using Rust! - MathleteDev | [link](https://www.youtube.com/watch?v=FI-8L-hobDY) |
 
 # References Assignment
 | | Citation |
