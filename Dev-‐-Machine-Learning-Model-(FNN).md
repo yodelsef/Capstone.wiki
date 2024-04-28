@@ -1,5 +1,5 @@
-> Credit to codemoon on YouTube, whose guide I followed for assistance with building this RNN. [link](https://www.youtube.com/watch?v=DKbz9pNXVdE&t=310s)
-The RNN model has a few key components:
+> Credit to codemoon on YouTube, whose guide I followed for assistance with building this FNN. [link](https://www.youtube.com/watch?v=DKbz9pNXVdE&t=310s)
+The FNN model has a few key components:
 
 * Matrix
 * Activation function (SIGMOID)
@@ -7,7 +7,7 @@ The RNN model has a few key components:
 * main()
 
 # Matrix Type
-When running an RNN, we are multiplying weights and adding biases many, many times. Instead of doing these operations individually, we can utilize matrices as a shortcut. 
+When running an FNN, we are multiplying weights and adding biases many, many times. Instead of doing these operations individually, we can utilize matrices as a shortcut. 
 
 My matrix definition looks like this:
 
@@ -131,7 +131,7 @@ In code:
 
 ## impls
 ### new()
-The `new()` function initializes a new neural network. It takes layers, the activation function, and the learning rate, and returns a neural network type.
+The `new()` function initializes a new neural network. It takes layers, the activation function, and the learning rate, and returns a neural network type. This is also where we create a list of matrices for each layer, a list for weights and a list for biases, and randomly initialize the values.
 
 In code:
 
@@ -162,7 +162,7 @@ In code:
 We need to do a few things to get the neural network up and running:
 * Set training inputs
 * Set training targets
-* Initialize the RNN
+* Initialize the FNN
 * Run the `train()` function
 * Feed forward real data to get output
 
@@ -176,7 +176,7 @@ Then, we specify the associated target values. This is what we want the network 
 ![image](https://github.com/JoeyTaubert/Capstone/assets/71150744/3f04044c-005e-4a48-bdb8-952d511ccb0f)
 
 
-## Initialize the RNN
+## Initialize the FNN
 The next step is to initialize our neural network object. We need to specify the amount of layers, the activation function, and the learning rate.
 
 ![image](https://github.com/JoeyTaubert/Capstone/assets/71150744/d1401618-8ca0-427c-a27b-95a1215c85d6)
