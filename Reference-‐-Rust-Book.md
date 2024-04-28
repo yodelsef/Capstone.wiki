@@ -1,4 +1,4 @@
-Used Let's Get Rusty's video series found here: (www.youtube.com)[https://www.youtube.com/playlist?list=PLai5B987bZ9CoVR-QEIN9foz4QCJ0H2Y8]
+Used Let's Get Rusty's video series found here: [www.youtube.com](https://www.youtube.com/playlist?list=PLai5B987bZ9CoVR-QEIN9foz4QCJ0H2Y8)
 
 This page serves as a deeper reference for Rust programming. Understanding these topics is essential for creating a software product in Rust.
 
