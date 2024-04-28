@@ -7,7 +7,11 @@
 | 4 | 3Blue1Brown - But what is a neural network? | [link](https://www.youtube.com/watch?v=aircAruvnKk) |
 | 5 | Axum Documentation | [link](https://docs.rs/axum/latest/axum/) |
 | 6 | MongoDB Documentation | [link](https://www.mongodb.com/docs/) |
-
+| 7 | SANS AI Cybersecurity Forum | [link](https://www.sans.org/webcasts/sans-ai-cybersecurity-forum-insights-front-lines/) |
+| 8 | Explained: Neural networks | [link](https://news.mit.edu/2017/explained-neural-networks-deep-learning-0414) |
+| 9 | A guide to the types of machine learning algorithms and their applications | [link](https://www.sas.com/en_gb/insights/articles/analytics/machine-learning-algorithms.html) |
+| 10 | Rust Tutorial Full Course | [link](https://www.youtube.com/watch?v=ygL_xcavzQ4) |
+| 11 | The Rust Lang Book - Let's Get Rusty | [link](https://www.youtube.com/playlist?list=PLai5B987bZ9CoVR-QEIN9foz4QCJ0H2Y8) |
 
 
 # References Assignment
