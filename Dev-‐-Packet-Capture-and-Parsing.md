@@ -1,5 +1,4 @@
 Development details on the packet capture program. While I would like to be able to take in PCAPs, that is a feature for down the road.
-> The main code for this file can be found here: [main.rs](https://github.com/JoeyTaubert/Capstone/blob/main/rust-testing2/src/main.rs)
 
 # The Logic
 At a high level, this is what the packet capture will do:
