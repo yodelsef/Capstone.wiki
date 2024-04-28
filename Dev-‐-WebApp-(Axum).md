@@ -152,18 +152,6 @@ Rust is not very good at giving good error messages for axum's handlers, which i
 >💡 Pretty neat!!
 
 
-### Deleting Generated Packets
-Pretty easy to delete all generated packets by specifying timestamp w/ regex:
-```
-db.packets.deleteMany({
-  "timestamp": {
-    $regex = '^2024-04-07'
-  }
-})
-```
 
-For example, I just generated 50 packets:
-
-![image](https://github.com/JoeyTaubert/Capstone/assets/71150744/df031fcf-22c1-49c0-a9d4-e347bd7bd235)
 
 
